@@ -51,7 +51,8 @@
 <p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/Levi-crown">🖥️ This README</a></h3>
+<a href="https://github.com/Levi-crown/Levi-crown"><img src="./assets/logos/readme.svg" width="56" height="56" align="left" alt="README logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Levi-crown">This README</a></h3>
 <br clear="left"/>
 <p>The neofetch and stats panels above are SVGs drawn by a Python script and redrawn daily by GitHub Actions. Free to use.</p>
 <p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/github-actions-878519.svg" alt="GitHub Actions"/></p>
