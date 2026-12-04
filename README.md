@@ -2,7 +2,7 @@
 
 <img src="./assets/stats-3dd055b6.svg" width="100%" alt="GitHub stats. 3,046 contributions since November 2024. Current streak 2 days, longest streak 29 days. 6 public repos, 37 stars, 12 followers. 121 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 43." />
 
-<h2>🚀 Featured projects</h2>
+<h2>Projects</h2>
 
 <table>
 <tr>
@@ -10,7 +10,7 @@
 <a href="https://github.com/Levi-crown/NasaanKana"><img src="./assets/logos/nasaankana.png" width="56" height="56" align="left" alt="Nasaan Kana? logo"/></a>
 <h3><a href="https://github.com/Levi-crown/NasaanKana">Nasaan Kana?</a></h3>
 <br clear="left"/>
-<p>Live map for family and friends. End-to-end encrypted, no ads, no tracking.</p>
+<p>See where your family and friends are on a live map. End-to-end encrypted and ad-free.</p>
 <p><img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
 <p><a href="https://github.com/Levi-crown/NasaanKana/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
@@ -61,9 +61,9 @@
 </tr>
 </table>
 
-<h2>📫 Hire me</h2>
+<h2>Hire me</h2>
 
-<p>Open to freelance work: Android apps, IoT projects, and websites or web apps built end to end, from the design to the server and database.</p>
+<p>Available for freelance work: Android apps, IoT projects, and websites.</p>
 
 <p>
   <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v2.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/hachi0427" title="Telegram"><img src="./assets/badges/contact-telegram-v2.svg" width="52" height="52" alt="Telegram"/></a>
