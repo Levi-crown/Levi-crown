@@ -63,7 +63,7 @@
 
 <h2>📫 Hire me</h2>
 
-<p>Open to freelance work: Android apps, IoT projects and full-stack web.</p>
+<p>Open to freelance work: Android apps, IoT projects, and websites or web apps built end to end, from the design to the server and database.</p>
 
 <p>
   <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v2.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/hachi0427" title="Telegram"><img src="./assets/badges/contact-telegram-v2.svg" width="52" height="52" alt="Telegram"/></a>
