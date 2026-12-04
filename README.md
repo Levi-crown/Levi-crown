@@ -1,12 +1,6 @@
-<img src="./assets/neofetch-329847ba.svg" width="100%" alt="neofetch: Role AI-native full-stack developer. OS Kali Linux, Windows. Android Android apps, AOSP, Magisk. IoT ESP32, Arduino, Raspberry Pi. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
+<img src="./assets/neofetch-2c1807b7.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Kali Linux, Windows. Android Android apps, AOSP, Magisk. IoT ESP32, Arduino, Raspberry Pi. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-5ad1f8bf.svg" width="100%" alt="GitHub stats. 3,034 contributions since November 2024. Current streak 3 days, longest streak 29 days. 6 public repos, 37 stars, 12 followers. 109 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 31." />
-
-<h2>🛠️ Stack</h2>
-
-<p align="center">
-  <img src="./assets/stack.svg" width="100%" alt="Python, Java, Kotlin, Dart, C#, Bash, PowerShell, HTML, CSS, JavaScript, PHP, Laravel, React, Tailwind CSS, Flask, Django, MQTT, Vercel, Claude, Codex, Hermes, Kimi, OpenCV, MediaPipe, NumPy, ESP32, Arduino, Raspberry Pi, Kali Linux, BlackArch, Parrot OS, Windows, Cisco Packet Tracer, Nmap, Wireshark, Burp Suite, Metasploit, sqlmap, Android, Custom ROMs, Magisk, Termux, MySQL, SQL Server, Oracle, SQLite, MongoDB, Firebase, Supabase, VS Code, Visual Studio, Android Studio, PlatformIO, Figma, Hack The Box"/>
-</p>
+<img src="./assets/stats-3dd055b6.svg" width="100%" alt="GitHub stats. 3,046 contributions since November 2024. Current streak 2 days, longest streak 29 days. 6 public repos, 37 stars, 12 followers. 121 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 43." />
 
 <h2>🚀 Featured projects</h2>
 
@@ -68,9 +62,10 @@
 
 <h2>📫 Hire me</h2>
 
-<p>Open to freelance work: Android apps, IoT dashboards and full-stack web.</p>
+<p>Open to freelance work: Android apps, IoT projects and full-stack web.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app"><img src="./assets/badges/portfolio-66935.svg" alt="Portfolio"/></a>
-  <a href="https://t.me/hachi0427"><img src="./assets/badges/telegram-678881.svg" alt="Telegram"/></a>
+  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio.svg" width="44" height="44" alt="Portfolio"/></a>
+  &nbsp;
+  <a href="https://t.me/hachi0427" title="Telegram"><img src="./assets/badges/contact-telegram.svg" width="44" height="44" alt="Telegram"/></a>
 </p>
