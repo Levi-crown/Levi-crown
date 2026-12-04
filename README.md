@@ -15,42 +15,42 @@
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/NasaanKana">📍 Nasaan Kana?</a></h3>
 <p>Live map for family and friends. End-to-end encrypted, no ads, no tracking.</p>
-<p><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&labelColor=0d1117&logo=kotlin&logoColor=white" alt="Kotlin"/> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&labelColor=0d1117&logo=android&logoColor=white" alt="Android"/></p>
-<p><a href="https://github.com/Levi-crown/NasaanKana/releases/latest"><img src="https://img.shields.io/github/v/release/Levi-crown/NasaanKana?style=flat-square&labelColor=0d1117&color=57ab5a&label=download" alt="Latest release"/></a></p>
+<p><img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><a href="https://github.com/Levi-crown/NasaanKana/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/LibreForcast">🌀 LibreForecast</a></h3>
 <p>Weather and typhoon tracker on a 3D globe: live satellite, rain radar, storm warnings and the nearest evacuation center.</p>
-<p><img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&labelColor=0d1117&logo=flutter&logoColor=white" alt="Flutter"/> <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&labelColor=0d1117&logo=android&logoColor=white" alt="Android"/></p>
-<p><a href="https://github.com/Levi-crown/LibreForcast/releases/latest"><img src="https://img.shields.io/github/v/release/Levi-crown/LibreForcast?style=flat-square&labelColor=0d1117&color=57ab5a&label=download" alt="Latest release"/></a></p>
+<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><a href="https://github.com/Levi-crown/LibreForcast/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-">✅ Tatak</a></h3>
 <p>QR attendance that cheaters can't fool. The code rotates after every scan, flags sign-ins from another phone, and works offline.</p>
-<p><img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&labelColor=0d1117&logo=android&logoColor=white" alt="Android"/> <img src="https://img.shields.io/badge/Offline_sync-b083f0?style=flat-square&labelColor=0d1117&logo=databricks&logoColor=white" alt="Offline sync"/></p>
-<p><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-/releases/latest"><img src="https://img.shields.io/github/v/release/Levi-crown/TATAK-qr-code-attendance-?style=flat-square&labelColor=0d1117&color=57ab5a&label=download" alt="Latest release"/></a></p>
+<p><img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/offline-sync-198460.svg" alt="Offline sync"/></p>
+<p><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/smartduck-source-code">🦆 SmartDuck</a></h3>
 <p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
-<p><img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&labelColor=0d1117&logo=espressif&logoColor=white" alt="ESP32"/> <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&labelColor=0d1117&logo=php&logoColor=white" alt="PHP"/> <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&labelColor=0d1117&logo=firebase&logoColor=white" alt="Firebase"/></p>
-<p><a href="https://smartduck-v2.vercel.app"><img src="https://img.shields.io/badge/live_demo-0d1117?style=flat-square&logo=vercel&logoColor=white" alt="Live demo"/></a></p>
+<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/></p>
+<p><a href="https://smartduck-v2.vercel.app"><img src="./assets/badges/live-demo-316967.svg" alt="Live demo"/></a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/icucrops-source-code">🌱 ICuCrops</a></h3>
 <p>IoT crop cultivation and monitoring for a farm in San Pablo, Laguna. Capstone thesis.</p>
-<p><img src="https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&labelColor=0d1117&logo=raspberrypi&logoColor=white" alt="Raspberry Pi"/> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&labelColor=0d1117&logo=python&logoColor=white" alt="Python"/> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&labelColor=0d1117&logo=postgresql&logoColor=white" alt="PostgreSQL"/></p>
-<p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="https://img.shields.io/badge/source-0d1117?style=flat-square&logo=github&logoColor=white" alt="Source"/></a></p>
+<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/postgresql-314134.svg" alt="PostgreSQL"/></p>
+<p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/Levi-crown/Levi-crown">🖥️ This README</a></h3>
 <p>The neofetch and stats panels above are SVGs drawn by a Python script and redrawn daily by GitHub Actions. Free to use.</p>
-<p><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&labelColor=0d1117&logo=python&logoColor=white" alt="Python"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&labelColor=0d1117&logo=githubactions&logoColor=white" alt="GitHub Actions"/></p>
-<p><a href="https://github.com/Levi-crown/Levi-crown"><img src="https://img.shields.io/badge/use_it-0d1117?style=flat-square&logo=github&logoColor=white" alt="Use it"/></a></p>
+<p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/github-actions-878519.svg" alt="GitHub Actions"/></p>
+<p><a href="https://github.com/Levi-crown/Levi-crown"><img src="./assets/badges/use-it-402252.svg" alt="Use it"/></a></p>
 </td>
 </tr>
 </table>
@@ -60,6 +60,6 @@
 <p>Open to freelance work: Android apps, IoT dashboards and full-stack web.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app"><img src="https://img.shields.io/badge/Portfolio-chrisbenedict.vercel.app-b083f0?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d1117" alt="Portfolio"/></a>
-  <a href="https://t.me/hachi0427"><img src="https://img.shields.io/badge/Telegram-@hachi0427-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0d1117" alt="Telegram"/></a>
+  <a href="https://chrisbenedict.vercel.app"><img src="./assets/badges/portfolio-66935.svg" alt="Portfolio"/></a>
+  <a href="https://t.me/hachi0427"><img src="./assets/badges/telegram-678881.svg" alt="Telegram"/></a>
 </p>
