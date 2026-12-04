@@ -217,8 +217,11 @@ def neofetch():
     rows = [
         ("Role", "AI-assisted full-stack developer"),
         ("OS", "Kali Linux, Windows"),
-        ("Android", "Android apps, AOSP, Magisk"),
-        ("IoT", "ESP32, Arduino, Raspberry Pi"),
+        ("Android", "Kotlin, Jetpack Compose, Flutter, Dart"),
+        ("IoT", "ESP32, Arduino, Raspberry Pi, MQTT"),
+        ("Web", "PHP, Python, Flask, JavaScript"),
+        ("Cloud", "Supabase, Firebase, SQLite, Vercel"),
+        ("Mods", "AOSP, Magisk"),
         ("Security", "Burp Suite, Metasploit, Nmap"),
         ("AI", "Claude Code, Gemini, Codex, Cursor"),
         ("Certs", "Cisco Ethical Hacker, Endpoint Security"),

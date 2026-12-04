@@ -1,6 +1,6 @@
-<img src="./assets/neofetch-2c1807b7.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Kali Linux, Windows. Android Android apps, AOSP, Magisk. IoT ESP32, Arduino, Raspberry Pi. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
+<img src="./assets/neofetch-15c65bf9.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Kali Linux, Windows. Android Kotlin, Jetpack Compose, Flutter, Dart. IoT ESP32, Arduino, Raspberry Pi, MQTT. Web PHP, Python, Flask, JavaScript. Cloud Supabase, Firebase, SQLite, Vercel. Mods AOSP, Magisk. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-3dd055b6.svg" width="100%" alt="GitHub stats. 3,046 contributions since November 2024. Current streak 2 days, longest streak 29 days. 6 public repos, 37 stars, 12 followers. 121 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 43." />
+<img src="./assets/stats-7abab399.svg" width="100%" alt="GitHub stats. 3,052 contributions since November 2024. Current streak 2 days, longest streak 29 days. 6 public repos, 37 stars, 12 followers. 127 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 49." />
 
 <h2>Projects</h2>
 
@@ -11,7 +11,7 @@
 <h3><a href="https://github.com/Levi-crown/NasaanKana">Nasaan Kana?</a></h3>
 <br clear="left"/>
 <p>See where your family and friends are on a live map. End-to-end encrypted and ad-free.</p>
-<p><img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/jetpack-compose-246442.svg" alt="Jetpack Compose"/> <img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/maplibre-343859.svg" alt="MapLibre"/></p>
 <p><a href="https://github.com/Levi-crown/NasaanKana/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
@@ -19,7 +19,7 @@
 <h3><a href="https://github.com/Levi-crown/LibreForcast">LibreForecast</a></h3>
 <br clear="left"/>
 <p>Weather and typhoon tracker on a 3D globe: live satellite, rain radar, storm warnings and the nearest evacuation center.</p>
-<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/dart-121719.svg" alt="Dart"/> <img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/maplibre-343859.svg" alt="MapLibre"/></p>
 <p><a href="https://github.com/Levi-crown/LibreForcast/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 </tr>
@@ -29,7 +29,7 @@
 <h3><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-">Tatak</a></h3>
 <br clear="left"/>
 <p>QR attendance that cheaters can't fool. The code rotates after every scan, flags sign-ins from another phone, and works offline.</p>
-<p><img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/offline-sync-198460.svg" alt="Offline sync"/></p>
+<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/dart-121719.svg" alt="Dart"/> <img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/google-ml-kit-363139.svg" alt="ML Kit"/> <img src="./assets/badges/offline-sync-198460.svg" alt="Offline sync"/></p>
 <p><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
@@ -37,7 +37,7 @@
 <h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
 <br clear="left"/>
 <p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
-<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/></p>
+<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
 <p><a href="https://smartduck-v2.vercel.app"><img src="./assets/badges/live-demo-316967.svg" alt="Live demo"/></a></p>
 </td>
 </tr>
@@ -47,7 +47,7 @@
 <h3><a href="https://github.com/Levi-crown/icucrops-source-code">ICuCrops</a></h3>
 <br clear="left"/>
 <p>IoT crop cultivation and monitoring for a farm in San Pablo, Laguna. Capstone thesis.</p>
-<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/postgresql-314134.svg" alt="PostgreSQL"/></p>
+<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/mqtt-364374.svg" alt="MQTT"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/flask-190375.svg" alt="Flask"/> <img src="./assets/badges/supabase-319287.svg" alt="Supabase"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
 <p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 <td width="50%" valign="top">
