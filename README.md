@@ -38,7 +38,7 @@
 <br clear="left"/>
 <p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
 <p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
-<p><a href="https://smartduck-v2.vercel.app"><img src="./assets/badges/live-demo-316967.svg" alt="Live demo"/></a></p>
+<p><a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 </tr>
 <tr>
