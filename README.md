@@ -65,7 +65,5 @@
 <p>Open to freelance work: Android apps, IoT projects and full-stack web.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio.svg" width="44" height="44" alt="Portfolio"/></a>
-  &nbsp;
-  <a href="https://t.me/hachi0427" title="Telegram"><img src="./assets/badges/contact-telegram.svg" width="44" height="44" alt="Telegram"/></a>
+  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/hachi0427" title="Telegram"><img src="./assets/badges/contact-telegram.svg" width="52" height="52" alt="Telegram"/></a>
 </p>
