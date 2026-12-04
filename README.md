@@ -13,13 +13,15 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/NasaanKana">📍 Nasaan Kana?</a></h3>
+<a href="https://github.com/Levi-crown/NasaanKana"><img src="./assets/logos/nasaankana.png" width="72" height="72" alt="Nasaan Kana? logo"/></a>
+<h3><a href="https://github.com/Levi-crown/NasaanKana">Nasaan Kana?</a></h3>
 <p>Live map for family and friends. End-to-end encrypted, no ads, no tracking.</p>
 <p><img src="./assets/badges/kotlin-428813.svg" alt="Kotlin"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
 <p><a href="https://github.com/Levi-crown/NasaanKana/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/LibreForcast">🌀 LibreForecast</a></h3>
+<a href="https://github.com/Levi-crown/LibreForcast"><img src="./assets/logos/libreforecast.png" width="72" height="72" alt="LibreForecast logo"/></a>
+<h3><a href="https://github.com/Levi-crown/LibreForcast">LibreForecast</a></h3>
 <p>Weather and typhoon tracker on a 3D globe: live satellite, rain radar, storm warnings and the nearest evacuation center.</p>
 <p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
 <p><a href="https://github.com/Levi-crown/LibreForcast/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
@@ -27,13 +29,15 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-">✅ Tatak</a></h3>
+<a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-"><img src="./assets/logos/tatak.png" width="72" height="72" alt="Tatak logo"/></a>
+<h3><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-">Tatak</a></h3>
 <p>QR attendance that cheaters can't fool. The code rotates after every scan, flags sign-ins from another phone, and works offline.</p>
 <p><img src="./assets/badges/android-748250.svg" alt="Android"/> <img src="./assets/badges/offline-sync-198460.svg" alt="Offline sync"/></p>
 <p><a href="https://github.com/Levi-crown/TATAK-qr-code-attendance-/releases/latest"><img src="./assets/badges/download-569094.svg" alt="Latest release"/></a></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/smartduck-source-code">🦆 SmartDuck</a></h3>
+<a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/logos/smartduck.png" width="72" height="72" alt="SmartDuck logo"/></a>
+<h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
 <p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
 <p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/></p>
 <p><a href="https://smartduck-v2.vercel.app"><img src="./assets/badges/live-demo-316967.svg" alt="Live demo"/></a></p>
@@ -41,7 +45,8 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/Levi-crown/icucrops-source-code">🌱 ICuCrops</a></h3>
+<a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/logos/icucrops.png" width="72" height="72" alt="ICuCrops logo"/></a>
+<h3><a href="https://github.com/Levi-crown/icucrops-source-code">ICuCrops</a></h3>
 <p>IoT crop cultivation and monitoring for a farm in San Pablo, Laguna. Capstone thesis.</p>
 <p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/postgresql-314134.svg" alt="PostgreSQL"/></p>
 <p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
