@@ -1,6 +1,6 @@
 <img src="./assets/neofetch-15c65bf9.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Kali Linux, Windows. Android Kotlin, Jetpack Compose, Flutter, Dart. IoT ESP32, Arduino, Raspberry Pi, MQTT. Web PHP, Python, Flask, JavaScript. Cloud Supabase, Firebase, SQLite, Vercel. Mods AOSP, Magisk. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-4dd1a8fa.svg" width="100%" alt="GitHub stats. 3,075 contributions since November 2024. Current streak 5 days, longest streak 29 days. 6 public repos, 43 stars, 13 followers. 142 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 72." />
+<img src="./assets/stats-12bd0d16.svg" width="100%" alt="GitHub stats. 3,079 contributions since November 2024. Current streak 1 day, longest streak 29 days. 6 public repos, 43 stars, 13 followers. 144 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 76." />
 
 <h2>Projects</h2>
 
