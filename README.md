@@ -7,6 +7,24 @@
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/logos/smartduck.png" width="56" height="56" align="left" alt="SmartDuck logo"/></a>
+<h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
+<br clear="left"/>
+<p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
+<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
+<p><a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/logos/icucrops.png" width="56" height="56" align="left" alt="ICuCrops logo"/></a>
+<h3><a href="https://github.com/Levi-crown/icucrops-source-code">ICuCrops</a></h3>
+<br clear="left"/>
+<p>IoT crop cultivation and monitoring for a farm in San Pablo, Laguna. Capstone thesis.</p>
+<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/mqtt-364374.svg" alt="MQTT"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/flask-190375.svg" alt="Flask"/> <img src="./assets/badges/supabase-319287.svg" alt="Supabase"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
+<p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://github.com/Levi-crown/NasaanKana"><img src="./assets/logos/nasaankana.png" width="56" height="56" align="left" alt="Nasaan Kana? logo"/></a>
 <h3><a href="https://github.com/Levi-crown/NasaanKana">Nasaan Kana?</a></h3>
 <br clear="left"/>
@@ -39,24 +57,6 @@
 <p>Free QR code maker for links, Wi-Fi, contacts, payments and 16 more. Custom colors and logo, PNG and SVG, optional expiry dates, no sign-up.</p>
 <p><img src="./assets/badges/react-182266.svg" alt="React"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/tailwindcss-129786.svg" alt="Tailwind CSS"/> <img src="./assets/badges/threejs-628309.svg" alt="Three.js"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/fastapi-124888.svg" alt="FastAPI"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
 <p><a href="https://chreviq.vercel.app"><img src="./assets/badges/open-chreviq-243331.svg" alt="Open CHREVIQ"/></a></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/logos/smartduck.png" width="56" height="56" align="left" alt="SmartDuck logo"/></a>
-<h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
-<br clear="left"/>
-<p>IoT monitoring for balut and penoy production and egg incubation at a duck farm. Capstone thesis.</p>
-<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/php-102830.svg" alt="PHP"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/firebase-724574.svg" alt="Firebase"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
-<p><a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/logos/icucrops.png" width="56" height="56" align="left" alt="ICuCrops logo"/></a>
-<h3><a href="https://github.com/Levi-crown/icucrops-source-code">ICuCrops</a></h3>
-<br clear="left"/>
-<p>IoT crop cultivation and monitoring for a farm in San Pablo, Laguna. Capstone thesis.</p>
-<p><img src="./assets/badges/esp32-362269.svg" alt="ESP32"/> <img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/mqtt-364374.svg" alt="MQTT"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/flask-190375.svg" alt="Flask"/> <img src="./assets/badges/supabase-319287.svg" alt="Supabase"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
-<p><a href="https://github.com/Levi-crown/icucrops-source-code"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 </tr>
 <tr>
