@@ -77,6 +77,17 @@
 <p><a href="https://github.com/Levi-crown/Levi-crown"><img src="./assets/badges/use-it-402252.svg" alt="Use it"/></a></p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/logos/spotibai.png" width="56" height="56" align="left" alt="Spotibai logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Spotibai">Spotibai</a></h3>
+<br clear="left"/>
+<p>A reverse-engineered Spotify Android app with playlists, search, synced lyrics, local audio playback, offline downloads, and a 5-band equalizer. Ad-free and not finished yet. (undone project)</p>
+<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/dart-121719.svg" alt="Dart"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/badges/spotibai-tour.svg" alt="View tour (undone project)"/></a></p>
+</td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
 <h2>Hire me</h2>
