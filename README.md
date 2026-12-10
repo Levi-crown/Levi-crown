@@ -54,7 +54,7 @@
 <a href="https://github.com/Levi-crown/CHREVIQ"><img src="./assets/logos/chreviq.svg" width="56" height="56" align="left" alt="CHREVIQ logo"/></a>
 <h3><a href="https://github.com/Levi-crown/CHREVIQ">CHREVIQ</a></h3>
 <br clear="left"/>
-<p>Free QR code maker for links, Wi-Fi, contacts, payments and 16 more. Custom colors and logo, PNG and SVG, optional expiry dates, no sign-up. Runs on a Vercel subdomain since I don't have the budget for a custom domain yet.</p>
+<p>Free QR code maker for links, Wi-Fi, contacts, payments and 16 more. Custom colors and logo, PNG and SVG, optional expiry dates, no subscription. Runs on a Vercel subdomain since I don't have the budget for a custom domain yet.</p>
 <p><img src="./assets/badges/react-182266.svg" alt="React"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/tailwindcss-129786.svg" alt="Tailwind CSS"/> <img src="./assets/badges/threejs-628309.svg" alt="Three.js"/> <img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/fastapi-124888.svg" alt="FastAPI"/> <img src="./assets/badges/vercel-135420.svg" alt="Vercel"/></p>
 <p><a href="https://chreviq.vercel.app"><img src="./assets/badges/open-chreviq-243331.svg" alt="Open CHREVIQ"/></a></p>
 </td>
