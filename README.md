@@ -1,6 +1,6 @@
-<img src="./assets/neofetch-15c65bf9.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Kali Linux, Windows. Android Kotlin, Jetpack Compose, Flutter, Dart. IoT ESP32, Arduino, Raspberry Pi, MQTT. Web PHP, Python, Flask, JavaScript. Cloud Supabase, Firebase, SQLite, Vercel. Mods AOSP, Magisk. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
+<img src="./assets/neofetch-c7d73dbc.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Linux, Windows. Android Kotlin, Jetpack Compose, Flutter, Dart. IoT ESP32, Arduino, Raspberry Pi, MQTT. Web PHP, Python, Flask, JavaScript. Cloud Supabase, Firebase, SQLite, Vercel. Mods AOSP, Magisk. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-ebc20d76.svg" width="100%" alt="GitHub stats. 3,105 contributions since November 2024. Current streak 2 days, longest streak 29 days. 7 public repos, 43 stars, 13 followers. 149 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 102." />
+<img src="./assets/stats-870ed716.svg" width="100%" alt="GitHub stats. 3,119 contributions since November 2024. Current streak 2 days, longest streak 29 days. 9 public repos, 43 stars, 13 followers. 161 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 116." />
 
 <h2>Projects</h2>
 
@@ -83,7 +83,7 @@
 <h3><a href="https://github.com/Levi-crown/Spotibai">Spotibai</a></h3>
 <br clear="left"/>
 <p>A reverse-engineered Spotify Android app with playlists, search, synced lyrics, local audio playback, offline downloads, and a 5-band equalizer. Ad-free and not finished yet. (undone project)</p>
-<p><img src="./assets/badges/flutter-478179.svg" alt="Flutter"/> <img src="./assets/badges/dart-121719.svg" alt="Dart"/> <img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><img src="./assets/badges/android-748250.svg" alt="Android"/></p>
 <p><a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/badges/spotibai-tour.svg" alt="View tour (undone project)"/></a></p>
 </td>
 <td width="50%" valign="top"></td>

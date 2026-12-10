@@ -216,7 +216,7 @@ def mascot():
 def neofetch():
     rows = [
         ("Role", "AI-assisted full-stack developer"),
-        ("OS", "Kali Linux, Windows"),
+        ("OS", "Linux, Windows"),
         ("Android", "Kotlin, Jetpack Compose, Flutter, Dart"),
         ("IoT", "ESP32, Arduino, Raspberry Pi, MQTT"),
         ("Web", "PHP, Python, Flask, JavaScript"),
