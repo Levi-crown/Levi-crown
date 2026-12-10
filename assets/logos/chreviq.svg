@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="CHREVIQ logo">
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#141116" stroke="#30363d"/>
+  <g shape-rendering="crispEdges">
+    <path d="M12 12H47V22H42V17H17V42H42V37H47V47H12Z" fill="#f4ece4"/>
+    <rect x="22" y="22" width="15" height="15" fill="#ff48b0"/>
+    <rect x="47" y="47" width="5" height="5" fill="#ff48b0"/>
+  </g>
+</svg>

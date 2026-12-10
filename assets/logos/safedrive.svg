@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="SafeDrive logo">
+  <rect width="64" height="64" rx="14" fill="#0f2233"/>
+  <path d="M8 40v-6q0-4 4-4.5l9-1 7-7.5q1.5-1.5 3.5-1.5h11q2 0 3.5 1.5l6 7 5 1q3 .6 3 4V40q0 2-2 2H10q-2 0-2-2z" fill="#e53935"/>
+  <path d="M27 28.5l5-6h5v6z M40 22.5h3q1 0 1.8 1l4.2 5h-9z" fill="#9fd3ff"/>
+  <circle cx="19" cy="42" r="5.5" fill="#1b1b1b" stroke="#c9d3dc" stroke-width="2"/>
+  <circle cx="46" cy="42" r="5.5" fill="#1b1b1b" stroke="#c9d3dc" stroke-width="2"/>
+  <path d="M22 53q10-6 20 0" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
+</svg>
