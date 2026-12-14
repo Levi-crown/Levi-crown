@@ -79,7 +79,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/logos/spotibai.png" width="56" height="56" align="left" alt="Spotibai logo"/></a>
+<a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/logos/spotibai-red.png" width="56" height="56" align="left" alt="Spotibai logo"/></a>
 <h3><a href="https://github.com/Levi-crown/Spotibai">Spotibai</a></h3>
 <br clear="left"/>
 <p>A reverse-engineered Spotify Android app with playlists, search, synced lyrics, local audio playback, offline downloads, and a 5-band equalizer. Ad-free and not finished yet. (undone project)</p>
