@@ -1,6 +1,6 @@
-<img src="./assets/neofetch-c7d73dbc.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Linux, Windows. Android Kotlin, Jetpack Compose, Flutter, Dart. IoT ESP32, Arduino, Raspberry Pi, MQTT. Web PHP, Python, Flask, JavaScript. Cloud Supabase, Firebase, SQLite, Vercel. Mods AOSP, Magisk. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
+<img src="./assets/neofetch-69820f25.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Linux, Windows. Security Burp Suite, Metasploit, Nmap. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-9950246f.svg" width="100%" alt="GitHub stats. 3,179 contributions since November 2024. Current streak 0 days, longest streak 29 days. 11 public repos, 49 stars, 13 followers. 174 commits, 0 pull requests and 0 issues in the last year. Contributions per month: Jan 0, Feb 0, Mar 0, Apr 0, May 0, Jun 0, Jul 5, Aug 634, Sep 393, Oct 58, Nov 1,912, Dec 176." />
+<img src="./assets/stats-2689098b.svg" width="100%" alt="GitHub stats. 3,178 contributions in the last year. 11 public repos, 14 private repos, 49 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 0 days, 83 active days. Recently pushed: Coren, Hostora, Spotibai, CHREVIQ, LibreForcast." />
 
 <h2>Projects</h2>
 

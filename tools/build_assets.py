@@ -64,11 +64,11 @@ BAR_H = 34
 TOP = BAR_H + 30  # baseline of the first prompt line
 
 
-def frame(h, title=TITLE):
+def frame(h, title=TITLE, bg=BG, bar=BAR, line=LINE):
     """A terminal window: macOS-style traffic lights on the left, a red (root) terminal icon beside the centered title."""
-    out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="{BG}" stroke="{LINE}"/>',
-           f'<path d="M0.5 {BAR_H}V6.5a6 6 0 0 1 6-6h{W - 13}a6 6 0 0 1 6 6V{BAR_H}z" fill="{BAR}"/>',
-           f'<line x1="0.5" y1="{BAR_H}" x2="{W - 0.5}" y2="{BAR_H}" stroke="{LINE}"/>']
+    out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="{bg}" stroke="{line}"/>',
+           f'<path d="M0.5 {BAR_H}V6.5a6 6 0 0 1 6-6h{W - 13}a6 6 0 0 1 6 6V{BAR_H}z" fill="{bar}"/>',
+           f'<line x1="0.5" y1="{BAR_H}" x2="{W - 0.5}" y2="{BAR_H}" stroke="{line}"/>']
     cy = BAR_H / 2
     # close / minimize / zoom in the standard macOS colors
     out += [f'<circle cx="{20 + i * 20}" cy="{cy}" r="6" fill="{c}"/>' for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"])]
@@ -92,7 +92,7 @@ PROMPT = [("levi@kali", "g b"), (":", "t"), ("~", "bl b"), ("$", "t")]
 PROMPT_LEN = len("".join(p for p, _ in PROMPT)) + 1  # the space before the command
 
 
-def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid=""):
+def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid="", bg=BG):
     """One prompt line. Optionally types `cmd` (list of parts) with a stepping cover + cursor."""
     out = [text(x, y, PROMPT, cls="a", style=appear(t, 0.01))]
     if cmd:
@@ -102,7 +102,7 @@ def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid=""):
         out.append(text(cx, y, cmd))
         out.append(f"<style>@keyframes ty{kid}{{to{{transform:translateX({dist:.1f}px)}}}}</style>")
         mv = f"animation:ty{kid} {type_dur}s steps({n}) {type_start}s forwards"
-        out.append(f'<rect class="cv" x="{cx - 1}" y="{y - 15}" width="{dist + 4:.1f}" height="20" fill="{BG}" style="{mv}"/>')
+        out.append(f'<rect class="cv" x="{cx - 1}" y="{y - 15}" width="{dist + 4:.1f}" height="20" fill="{bg}" style="{mv}"/>')
         out.append(f'<g style="{mv}"><rect class="cur" x="{cx}" y="{y - 12}" width="{cw(14):.1f}" height="16" '
                    f'fill="{TXT}" opacity="0" style="animation:vis {type_dur + 0.2}s linear {type_start}s"/></g>')
     return out
@@ -217,41 +217,50 @@ def neofetch():
     rows = [
         ("Role", "AI-assisted full-stack developer"),
         ("OS", "Linux, Windows"),
-        ("Android", "Kotlin, Jetpack Compose, Flutter, Dart"),
-        ("IoT", "ESP32, Arduino, Raspberry Pi, MQTT"),
-        ("Web", "PHP, Python, Flask, JavaScript"),
-        ("Cloud", "Supabase, Firebase, SQLite, Vercel"),
-        ("Mods", "AOSP, Magisk"),
         ("Security", "Burp Suite, Metasploit, Nmap"),
         ("AI", "Claude Code, Gemini, Codex, Cursor"),
         ("Certs", "Cisco Ethical Hacker, Endpoint Security"),
         ("Level", "always learning"),
     ]
+    lh = 30  # line height, roomy enough for the mascot beside the rows
     y0 = TOP + 34 + 44  # output starts under the prompt; header and rule take two lines
-    h = y0 + len(rows) * 24 + 40
+    h = y0 + len(rows) * lh + 40
     b = frame(h)
     b += prompt(24, TOP, 0.1, [("neofetch", "g")], 0.3, 0.5, "n")
     # centered on the output block, from the user@host line down to the color bar
-    ay = y0 + (len(rows) * 24 - 48) / 2 - 120
+    ay = y0 + (len(rows) * lh - 48) / 2 - 120
     b.append(f'<g class="a" transform="translate(22 {ay:.1f})" style="{appear(0.95, 0.3)}">{mascot()}</g>')
     ix, vx = 300, 300 + 12 * cw(14)
     st = appear(0.95, 0.01)
     b.append(text(ix, y0 - 44, [("levi", "bl b"), ("@", "t"), ("kali", "bl b")], cls="a", style=st))
     b.append(text(ix, y0 - 24, [("-" * 9, "d")], cls="a", style=st))
     for i, (k, v) in enumerate(rows):
-        y = y0 + i * 24
+        y = y0 + i * lh
         st = appear(1.0 + i * 0.05, 0.01)
         b.append(text(ix, y, [(k + ":", "bl b")], cls="a", style=st))
         b.append(text(vx, y, v, cls="a", style=st))
     ansi = ["#2d333b", RED, GRN, YEL, BLU, MAG, CYN, TXT]
     for i, c in enumerate(ansi):
-        b.append(f'<rect class="a" x="{ix + i * 30}" y="{y0 + len(rows) * 24 - 6}" width="30" height="16" fill="{c}" style="{appear(1.0 + len(rows) * 0.05, 0.01)}"/>')
+        b.append(f'<rect class="a" x="{ix + i * 30}" y="{y0 + len(rows) * lh - 6}" width="30" height="16" fill="{c}" style="{appear(1.0 + len(rows) * 0.05, 0.01)}"/>')
     return svg(h, b, "neofetch: " + ". ".join(f"{k} {v}" for k, v in rows) + ".")
 
 
 # ---------------------------------------------------------------- stats
 USER = "Levi-crown"
-CAL = "contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}"
+PORTFOLIO = "https://chrisbenedict.vercel.app"
+# the portfolio's dark theme (levi-portfolio/src/index.css), so the panel matches its "GitHub stats" section
+P_BG, P_BAR, P_LINE = "#09080f", "#110e1c", "#29243b"
+P_CARD, P_CELL, P_FG, P_DIM = "#12101d", "#1c172e", "#efecf8", "#9f98b8"
+ACCENT, PURPLE, INDIGO = "#a78bfa", "#c084fc", "#818cf8"
+LEVELS = {"NONE": 0, "FIRST_QUARTILE": .3, "SECOND_QUARTILE": .55, "THIRD_QUARTILE": .78, "FOURTH_QUARTILE": 1}
+# Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
+ICONS = {
+    "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
+    "book": "M208,24H72A32,32,0,0,0,40,56V224a8,8,0,0,0,8,8H192a8,8,0,0,0,0-16H56a16,16,0,0,1,16-16H208a8,8,0,0,0,8-8V32A8,8,0,0,0,208,24Zm-24,96-25.61-19.2a4,4,0,0,0-4.8,0L128,120V40h56Z",
+    "lock": "M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z",
+    "star": "M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z",
+    "users": "M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z",
+}
 
 
 def graphql(query):
@@ -268,258 +277,187 @@ def graphql(query):
     return json.load(urllib.request.urlopen(req))["data"]["user"]
 
 
+def private_repos():
+    """The count the portfolio already publishes. None hides the tile, as the portfolio does."""
+    try:
+        req = urllib.request.Request(f"{PORTFOLIO}/api/github", headers={"User-Agent": USER})
+        n = json.load(urllib.request.urlopen(req, timeout=15))["privateRepos"]
+        return n if isinstance(n, int) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def pac_route(weeks):
+    """Cells (week, weekday) the chomper visits: it cruises the middle row and turns off only to eat."""
+    mid, row, route = 3, 3, []
+
+    def walk(c, target):
+        nonlocal row
+        while row != target:
+            row += 1 if target > row else -1
+            route.append((c, row))
+
+    for c, week in enumerate(weeks):
+        route.append((c, row))
+        food = [r for r, d in week.items() if d["contributionCount"]]
+        if food:
+            for target in sorted((min(food), max(food)), key=lambda r: abs(row - r)):
+                walk(c, target)
+        walk(c, mid)
+    return route
+
+
 def stats():
-    """Contribution stats drawn in-house; the third-party stats cards kept going down."""
-    user = graphql(f'{{user(login:"{USER}"){{createdAt}}}}')
+    """The portfolio's GitHub stats section, drawn inside the terminal window."""
+    user = graphql(f'{{user(login:"{USER}"){{followers{{totalCount}} '
+                   'contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}} '
+                   'repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:PUSHED_AT,direction:DESC})'
+                   '{totalCount nodes{name isFork stargazerCount pushedAt}}}}')
     if user is None:
         return None
-    first = int(user["createdAt"][:4])
-    now = dt.datetime.now(dt.timezone.utc)
-    # contributionsCollection spans at most one year, so ask for each calendar year
-    years = " ".join(f'y{y}:contributionsCollection(from:"{y}-01-01T00:00:00Z",to:"{min(now.year, y)}-12-31T23:59:59Z"){{{CAL}}}'
-                     for y in range(first, now.year + 1))
-    user = graphql(f'{{user(login:"{USER}"){{createdAt {years} last:contributionsCollection{{totalCommitContributions totalPullRequestContributions totalIssueContributions {CAL}}} '
-                   f'followers{{totalCount}} repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100){{totalCount nodes{{name stargazerCount}}}}}}}}')
-    days = sorted({d["date"]: d["contributionCount"]
-                   for y in range(first, now.year + 1)
-                   for w in user[f"y{y}"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]}.items())
-    days = [(dt.date.fromisoformat(d), n) for d, n in days if d <= now.date().isoformat()]
-    total = sum(n for _, n in days)
-    best, run = (0, None, None), 0
-    for i, (d, n) in enumerate(days):
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    total, followers, repos = cal["totalContributions"], user["followers"]["totalCount"], user["repositories"]
+    own = [r for r in repos["nodes"] if not r["isFork"]]
+    stars = sum(r["stargazerCount"] for r in own)
+    recent = [r for r in own if r["name"] != USER][:5]  # the profile README repo is not a project
+    private = private_repos()
+    # the first week can start mid-week; key days by weekday, Sunday first
+    weeks = [{(dt.date.fromisoformat(d["date"]).weekday() + 1) % 7: d for d in w["contributionDays"]} for w in cal["weeks"]]
+    days = [d for w in weeks for d in w.values()]
+    counts = [d["contributionCount"] for d in days]
+    best = max(days, key=lambda d: d["contributionCount"])
+    longest = run = 0
+    for n in counts:
         run = run + 1 if n else 0
-        if run > best[0]:
-            best = (run, days[i - run + 1][0], d)
+        longest = max(longest, run)
     # today doesn't break the streak until it's over
-    cur, i = 0, len(days) - 1 - (days and days[-1][1] == 0)
-    while i >= 0 and days[i][1]:
-        cur, i = cur + 1, i - 1
-    repos = user["repositories"]
-    stars = sum(r["stargazerCount"] for r in repos["nodes"])
-    since = dt.date.fromisoformat(user["createdAt"][:10])
+    current = 0
+    for n in reversed(counts if counts[-1] else counts[:-1]):
+        if not n:
+            break
+        current += 1
+    active = sum(1 for n in counts if n)
 
-    def day(d):
-        return f"{d:%b} {d.day}"
+    def day(iso):
+        d = dt.date.fromisoformat(iso[:10])
+        return f"{d:%b} {d.day}, {d.year}"
 
     def plural(n, word):
         return f"{n:,} {word}{'' if n == 1 else 's'}"
 
-    coll = user["last"]
-    followers = user["followers"]["totalCount"]
-    # contributions per calendar month, the last 12 months
-    months = [((now.year * 12 + now.month - 1 - k) // 12, (now.month - 1 - k) % 12 + 1) for k in range(11, -1, -1)]
-    per = dict.fromkeys(months, 0)
-    for d, n in days:
-        if (d.year, d.month) in per:
-            per[d.year, d.month] += n
-    series = [per[m] for m in months]
+    ty, th = TOP + 20, 62  # tiles
+    cy, ch = ty + th + 12, 218  # cards
+    rw = 184  # "recently pushed" card
+    lw = W - 48 - 12 - rw
+    h = cy + ch + 24
+    b = frame(h, bg=P_BG, bar=P_BAR, line=P_LINE)
+    b.append(f'<style>.t{{fill:{P_FG}}}.d{{fill:{P_DIM}}}.h{{fill:{P_FG}}}.g{{fill:{PURPLE}}}.bl{{fill:{INDIGO}}}</style>'
+             f'<defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#1b162c"/><stop offset="1" stop-color="{P_CARD}"/></linearGradient></defs>')
+    b += prompt(24, TOP, 0.1, [("gh", "g"), (f" stats {USER}", "t")], 0.3, 0.6, "g", bg=P_BG)
 
-    weeks = coll["contributionCalendar"]["weeks"]
-    gap = 3
-    step = (W - 72 + gap) / len(weeks)  # heatmap spans the contributions panel's inner width
-    cell = round(step - gap, 1)
-    # btop-style layout: three small monitor panels, then one panel holding the monthly graph and the heatmap
-    by, bh, bw = TOP + 24, 92, (W - 48 - 2 * 12) / 3
-    cy0 = by + bh + 18  # contributions panel top
-    py0, ph = cy0 + 30, 56  # plot top and height
-    py1 = py0 + ph
-    top = py1 + 30  # heatmap top, under the month labels
-    h = round(top + 7 * step + 52)
-    b = frame(h)
-    b += prompt(24, TOP, 0.1, [("gh", "g"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
-    b.append("<style>@keyframes gy{from{transform:scaleY(0)}}@keyframes gx{from{transform:scaleX(0)}}"
-             "@keyframes pulse{50%{opacity:.4}}</style>")
+    def card(x, y, w, hh, t, body):
+        """A glass card: gradient fill, violet border and a light top edge."""
+        b.append(f'<g class="a" style="{appear(t, 0.35)}">'
+                 f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="url(#glass)" stroke="{ACCENT}" stroke-opacity=".24"/>'
+                 f'<path d="M{x + 12:.1f} {y + 1}H{x + w - 12:.1f}" stroke="#fff" stroke-opacity=".12"/>{"".join(body)}</g>')
 
-    def grow(axis, t):
-        origin = "bottom" if axis == "y" else "left"
-        return f"transform-box:fill-box;transform-origin:{origin};animation:g{axis} .6s cubic-bezier(.2,.7,.2,1) {t:.2f}s both"
+    def icon(name, x, y, size):
+        return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{ACCENT}"/>'
 
-    def panel(x, y, w, hh, t, title, cls, value="", note=""):
-        """A btop panel: thin rounded border with the title (and an optional note on the right) set into its top edge."""
-        out = [f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="5" fill="none" stroke="{LINE}"/>']
-        parts = [(title, f"{cls} b")] + ([(f" {value}", "h b")] if value else [])
-        n = len("".join(q for q, _ in parts)) + 2
-        out.append(f'<rect x="{x + 10:.1f}" y="{y - 7}" width="{n * cw(12):.1f}" height="14" fill="{BG}"/>')
-        out.append(text(x + 10 + cw(12), y + 4, parts, fs=12))
-        if note:
-            nw = (len(note) + 2) * cw(11)
-            out.append(f'<rect x="{x + w - 10 - nw:.1f}" y="{y - 7}" width="{nw:.1f}" height="14" fill="{BG}"/>')
-            out.append(text(x + w - 10 - nw + cw(11), y + 4, [(note, "d")], fs=11))
-        return f'<g class="a" style="{appear(t, 0.25)}">{"".join(out)}</g>'
+    # ---- number tiles
+    tiles = [("commit", "contributions", total), ("book", "public repos", repos["totalCount"]), ("lock", "private repos", private),
+             ("star", "stars", stars), ("users", "followers", followers)]
+    tiles = [t for t in tiles if t[2] is not None]
+    tw = (W - 48 - 10 * (len(tiles) - 1)) / len(tiles)
+    for i, (ic, label, value) in enumerate(tiles):
+        x = 24 + i * (tw + 10)
+        card(x, ty, tw, th, 0.9 + i * 0.08, [
+            f'<rect x="{x + 12:.1f}" y="{ty + 14}" width="34" height="34" rx="8" fill="{P_BG}" stroke="{P_LINE}"/>',
+            icon(ic, x + 20, ty + 22, 18),
+            text(round(x + 56, 1), ty + 30, [(f"{value:,}", "h b")], fs=18),
+            text(round(x + 56, 1), ty + 47, [(label, "d")], fs=11)])
 
-    # ---- activity: htop meters for the last year's commits, pull requests and issues (log scale, so the small
-    # counts still show next to the commits)
-    x1 = 24
-    b.append(panel(x1, by, bw, bh, 0.9, "activity", "c", note="1y"))
-    act = [("commits", coll["totalCommitContributions"], "g"), ("PRs", coll["totalPullRequestContributions"], "bl"),
-           ("issues", coll["totalIssueContributions"], "m")]
-    slots = 19  # meter width in characters
-    top_a = max(v for _, v, _ in act) or 1
-    mx = x1 + 12 + 8 * cw(11)
-    for i, (lab, v, cls) in enumerate(act):
-        y, t = by + 30 + i * 22, 1.1 + i * 0.12
-        k = round(slots * math.log1p(v) / math.log1p(top_a)) if v else 0
-        num = f"{v:,}"
-        b.append(text(x1 + 12, y, [(lab, "d")], fs=11, cls="a", style=appear(t, 0.2)))
-        b.append(text(mx, y, [("[", "d"), (" " * slots, "t"), ("]", "d")], fs=11, cls="a", style=appear(t, 0.2)))
-        if k:
-            b.append(text(mx + cw(11), y, [("|" * k, cls)], fs=11, style=grow("x", t + 0.1)))
-        b.append(text(x1 + bw - 12 - len(num) * cw(11), y, [(num, "h b")], fs=11, cls="a", style=appear(t + 0.5, 0.2)))
+    # ---- contribution graph
+    gap = 2.5
+    x0, top = 40, cy + 62
+    step = (lw - 32 + gap) / len(weeks)
+    cell = step - gap
 
-    # ---- streak: the last 30 days as bars; the running streak glows orange and breathes
-    x2 = x1 + bw + 12
-    b.append(panel(x2, by, bw, bh, 1.0, "streak", "o", f"{cur}d", f"best {best[0]}d"))
-    last30 = days[-30:]
-    end = len(last30) - 1 - (bool(last30) and last30[-1][1] == 0)  # today only counts once it has a contribution
-    top_s = max((n for _, n in last30), default=0) or 1
-    sw, base = (bw - 24) / max(1, len(last30)), by + bh - 12
-    for i, (d, n) in enumerate(last30):
-        hh = 3 if n == 0 else 8 + 46 * math.log1p(n) / math.log1p(top_s)
-        live = end - cur < i <= end
-        fill = LINE if n == 0 else "#f0883e" if live else "#26a641"
-        st = grow("y", 1.2 + i * 0.025) + (f",pulse 1.8s ease-in-out {2.2 + i * 0.05:.2f}s infinite" if live else "")
-        b.append(f'<rect x="{x2 + 12 + i * sw:.1f}" y="{base - hh:.1f}" width="{sw - 2:.1f}" height="{hh:.1f}" rx="1.5" '
-                 f'fill="{fill}" style="{st}"/>')
+    def square(x, y, size, opacity, extra=""):
+        fill = f'fill="{ACCENT}" fill-opacity="{opacity}"' if opacity else f'fill="{P_CELL}" stroke="{ACCENT}" stroke-opacity=".12" stroke-width=".6"'
+        return f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="2" {fill}{extra}/>'
 
-    # ---- stars: the most-starred repos as bars
-    x3 = x2 + bw + 12
-    b.append(panel(x3, by, bw, bh, 1.1, "stars", "y", f"{stars:,}", f"{repos['totalCount']} repos · {followers} followers"))
-    starred = sorted((r for r in repos["nodes"] if r["stargazerCount"]), key=lambda r: -r["stargazerCount"])[:4]
-    top_r = starred[0]["stargazerCount"] if starred else 1
-    bx0, bx1 = x3 + 12 + 13 * cw(11), x3 + bw - 12 - 4 * cw(11) - 4
-    for i, r in enumerate(starred):
-        y, t = by + 28 + i * 17, 1.3 + i * 0.12
-        name = r["name"] if len(r["name"]) <= 12 else r["name"][:11] + "…"
-        num = f"{r['stargazerCount']:,}"
-        b.append(text(x3 + 12, y, [(name, "t")], fs=11, cls="a", style=appear(t, 0.2)))
-        b.append(f'<rect x="{bx0:.1f}" y="{y - 7}" width="{(bx1 - bx0) * r["stargazerCount"] / top_r:.1f}" height="6" rx="3" '
-                 f'fill="{YEL}" style="{grow("x", t + 0.1)}"/>')
-        b.append(text(x3 + bw - 12 - len(num) * cw(11), y, [(num, "h b")], fs=11, cls="a", style=appear(t + 0.5, 0.2)))
-    if not starred:
-        b.append(text(x3 + 12, by + 50, [("no stars yet", "d")], fs=11, cls="a", style=appear(1.3, 0.2)))
-
-    b.append(panel(24, cy0, W - 48, h - cy0 - 14, 1.4, "contributions", "g", f"{total:,}", f"since {since:%b %Y}"))
-
-    # ---- monthly contributions: gridlines, then the line draws itself, then area and dots
-    tg = 1.6
-    top_v = max(series) or 1
-    mag = 10 ** math.floor(math.log10(top_v))
-    ymax = next(f * mag for f in (1, 2, 2.5, 5, 10) if f * mag >= top_v)
-    px0, px1 = 44, W - 44
-    xs = [px0 + i * (px1 - px0) / (len(series) - 1) for i in range(len(series))]
-    ys = [py1 - v / ymax * ph for v in series]
-    gst = appear(tg, 0.2)
-    for f in (0, 0.5, 1):
-        gy = py1 - f * ph
-        b.append(f'<line class="a" x1="{px0}" y1="{gy:.1f}" x2="{px1}" y2="{gy:.1f}" stroke="{LINE}" stroke-dasharray="2 4" style="{gst}"/>')
-    for i, (yy, mm) in enumerate(months):
-        lab = dt.date(yy, mm, 1).strftime("%b")
-        b.append(text(xs[i] - len(lab) * cw(10) / 2, py1 + 16, [(lab, "d")], fs=10, cls="a", style=gst))
-    pts = " ".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys))
-    b.append(f'<path class="a" d="M{xs[0]:.1f} {py1:.1f}L{pts}L{xs[-1]:.1f} {py1:.1f}Z" fill="#39d353" fill-opacity=".12" '
-             f'style="{appear(tg + 1.0, 0.5)}"/>')
-    b.append(f'<path class="draw" d="M{pts}" pathLength="1" fill="none" stroke="#39d353" stroke-width="2" stroke-linejoin="round" '
-             f'stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" style="animation:draw 1.2s ease-out {tg + 0.2:.2f}s forwards"/>')
-    for i, (x, y) in enumerate(zip(xs, ys)):
-        b.append(f'<circle class="a" cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#39d353" stroke="{BG}" stroke-width="2" '
-                 f'style="{appear(tg + 0.2 + 1.2 * i / (len(xs) - 1), 0.1)}"/>')
-    # latest month keeps pinging: it is still being written
-    b.append(f'<circle class="ping" cx="{xs[-1]:.1f}" cy="{ys[-1]:.1f}" r="4" fill="none" stroke="#39d353" stroke-width="2" '
-             f'style="transform-box:fill-box;transform-origin:center;animation:ping 1.6s ease-out {tg + 1.5:.2f}s infinite;opacity:0"/>')
-    # direct labels only on the peak and the current month
-    for i in sorted({series.index(max(series)), len(series) - 1}):
-        lab = f"{series[i]:,}"
-        b.append(text(xs[i] - len(lab) * cw(11) / 2, ys[i] - 10, [(lab, "h b")], fs=11, cls="a", style=appear(tg + 1.4, 0.2)))
-    b.append("<style>@keyframes draw{to{stroke-dashoffset:0}}"
-             "@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}</style>")
-    # GitHub's dark-mode contribution greens
-    levels = ["#2d333b", "#0e4429", "#006d32", "#26a641", "#39d353"]
-    peak = max((d["contributionCount"] for w in weeks for d in w["contributionDays"]), default=0) or 1
-
-    def shade(n):
-        return levels[0] if n == 0 else levels[min(4, 1 + 4 * (n - 1) // peak)]
-
-    x0 = 36
-    t0 = tg + 1.4  # the heatmap fills in once the graph has drawn
-    # chomper game: a muncher crawls the active weeks eating contribution cells while two viruses chase it;
-    # the four busiest days are power pellets that leave the viruses crashed for a moment
-    first = next((wi for wi, w in enumerate(weeks) if any(d["contributionCount"] for d in w["contributionDays"])), 0)
-    path = [(wi, r if (wi - first) % 2 == 0 else 6 - r) for wi in range(first, len(weeks)) for r in range(7)]
-    tick = min(0.15, max(0.05, 16 / len(path)))  # seconds per cell; keeps one round near 16 s
-    loop, start, last = len(path) * tick, t0 + 1.2, max(1, len(path) - 1)
-    at = {pos: n for n, pos in enumerate(path)}
-    css, power = [], []
-    busiest = sorted(((d["contributionCount"], w_i, d["date"]) for w_i, w in enumerate(weeks) for d in w["contributionDays"]
-                      if d["contributionCount"] and w_i >= first), reverse=True)
-    pellets = {date for _, _, date in busiest[:4]}
-
-    def xy(wi, r):
-        return x0 + wi * step, top + r * step
-
+    body = [text(x0, cy + 24, [("contribution graph", "d")], fs=12)]
+    lx = 24 + lw - 16 - 4 * cw(11) - 5 * 13 - 4
+    body.append(text(round(lx - 5 * cw(11), 1), cy + 24, [("less", "d")], fs=11))
+    body += [square(lx + i * 13, cy + 15, 10, o) for i, o in enumerate(LEVELS.values())]
+    body.append(text(round(lx + 5 * 13 + 4, 1), cy + 24, [("more", "d")], fs=11))
+    shown = None
     for wi, w in enumerate(weeks):
-        base, food = [], []
-        for d in w["contributionDays"]:
-            # the first week can start mid-week; place days by weekday
-            r = (dt.date.fromisoformat(d["date"]).weekday() + 1) % 7
-            x, y = xy(wi, r)
-            rect = f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{{}}"{{}}/>'
-            base.append(rect.format(levels[0], ""))
-            n = d["contributionCount"]
-            if n and (wi, r) in at:
-                p = at[wi, r] * 100 / last  # share of the round when the muncher reaches this cell
-                css.append(f"@keyframes e{len(css)}{{{p:.2f}%,100%{{opacity:0}}}}")
-                food.append(rect.format(shade(n), f' style="animation:e{len(css) - 1} {loop:.2f}s step-end {start:.2f}s infinite"'))
-                if d["date"] in pellets:
-                    power.append(p)
-            elif n:
-                food.append(rect.format(shade(n), ""))
-        b.append(f'<g class="a" style="{appear(t0 + wi * 0.012, 0.05)}">{"".join(base + food)}</g>')
+        first = next((d["date"] for d in w.values() if int(d["date"][8:]) <= 7), None)
+        if first and first[:7] != shown and wi < len(weeks) - 1:
+            shown = first[:7]
+            body.append(text(round(x0 + wi * step, 1), cy + 52, [(f"{dt.date.fromisoformat(first):%b}", "d")], fs=10))
 
-    # power pellets: viruses stay crashed for 2.5 s after each one is eaten
-    scare, span = [], 2.5 / loop * 100
-    for p in power:
-        if scare and p <= scare[-1][1]:
-            scare[-1][1] = p + span
-        else:
-            scare.append([p, p + span])
-    css.append("@keyframes scare{" + "".join(f"{a:.2f}%{{opacity:1}}{min(z, 100):.2f}%{{opacity:0}}" for a, z in scare) + "}")
-    route = "M" + "L".join(f"{x + cell / 2:.1f} {y + cell / 2:.1f}" for x, y in (xy(*pos) for pos in path))
-    css.append(f'@keyframes crawl{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}@keyframes jaw{{50%{{opacity:0}}}}'
-               f'.mv{{offset-path:path("{route}");offset-rotate:0deg}}.mv.head{{offset-rotate:auto}}.ko{{opacity:0}}')
-    h2 = (cell + 1) / 2
-    octagon = f'M{-h2 / 2:.1f} {-h2:.1f}H{h2 / 2:.1f}L{h2:.1f} {-h2 / 2:.1f}V{h2 / 2:.1f}L{h2 / 2:.1f} {h2:.1f}H{-h2 / 2:.1f}L{-h2:.1f} {h2 / 2:.1f}V{-h2 / 2:.1f}Z'
+    # the chomper enters from the left, eats its way across and leaves on the right; then the board refills
+    route = pac_route(weeks)
+    pts = [(x0 + c * step + cell / 2, top + r * step + cell / 2) for c, r in route]
+    pts = [(x0 - 2 * step, pts[0][1]), *pts, (x0 + (len(weeks) + 1) * step, pts[-1][1])]
+    dist = [0.0]
+    for p, q in zip(pts, pts[1:]):
+        dist.append(dist[-1] + math.dist(p, q))
+    loop, start = dist[-1] / step / 10, 2.4  # 10 cells per second
+    eaten = {}
+    for i, pos in enumerate(route):
+        eaten.setdefault(pos, dist[i + 1] / dist[-1] * 100)
+    css, food = [], []
+    for wi, w in enumerate(weeks):
+        for r, d in w.items():
+            x, y = x0 + wi * step, top + r * step
+            body.append(square(x, y, cell, 0))
+            if d["contributionCount"]:
+                css.append(f"@keyframes e{len(css)}{{{eaten[wi, r]:.2f}%,100%{{opacity:0}}}}")
+                food.append(square(x, y, cell, LEVELS[d["contributionLevel"]],
+                                   f' style="animation:e{len(css) - 1} {loop:.2f}s step-end {start}s infinite"'))
+    path = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    css.append(f'@keyframes crawl{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}'
+               f'.pac{{offset-path:path("{path}");offset-rotate:auto;animation:crawl {loop:.2f}s linear {start}s infinite both}}')
+    mouth_open, mouth_shut = "M0 0L8.2 -5.7A10 10 0 1 0 8.2 5.7Z", "M0 0L10 -.4A10 10 0 1 0 10 .4Z"
+    body += food
+    body.append(f'<style>{"".join(css)}</style><clipPath id="board"><rect x="25" y="{top - 8}" width="{lw - 2}" height="{7 * step + 12:.1f}"/></clipPath>'
+                f'<g class="game" clip-path="url(#board)"><g class="pac"><g transform="scale({cell * .08:.3f})">'
+                f'<path d="{mouth_open}" fill="#ffd60a"><animate attributeName="d" values="{mouth_open};{mouth_shut};{mouth_open}" dur="0.28s" repeatCount="indefinite"/></path>'
+                f'<circle cx="1.2" cy="-5.4" r="1.5" fill="#111"/></g></g></g>')
 
-    def mover(lag, sprite, cls="mv"):
-        t = start + lag * tick
-        return (f'<g class="a" style="{appear(t, 0.05)}"><g class="{cls}" style="animation:crawl {loop:.2f}s linear {t:.2f}s infinite both">'
-                f'{sprite}</g></g>')
+    # ---- summary row under the graph
+    sy = round(top + 7 * step + 18)
+    body.append(f'<path d="M{x0} {sy}H{24 + lw - 16}" stroke="{P_LINE}"/>')
+    summary = [("best day", f"{best['contributionCount']:,}", day(best["date"])), ("longest streak", f"{longest}d", "in a row"),
+               ("current streak", f"{current}d", "still going" if current else "start again"), ("active days", f"{active}", f"of {len(days)}")]
+    for i, (label, value, note) in enumerate(summary):
+        x = round(x0 + i * (lw - 32) / 4, 1)
+        body.append(text(x, sy + 22, [(label, "d")], fs=10))
+        body.append(text(x, sy + 43, [(value, "h b")], fs=16))
+        body.append(text(round(x + len(value) * cw(16) + 6, 1), sy + 43, [(note, "d")], fs=10))
+    card(24, cy, lw, ch, 1.35, body)
 
-    b.append(f'<style>{"".join(css)}</style><g class="game">')
-    for lag, color in [(14, MAG), (8, RED)]:
-        eyes = "".join(f'<rect x="{ex - 1.6:.1f}" y="-2.6" width="3.2" height="3.2" fill="{HI}"/><rect x="{ex - 0.4:.1f}" y="-1.6" width="1.4" height="1.6" fill="{BG}"/>'
-                       for ex in (-2.4, 2.4))
-        crashed = "".join(f'<path d="M{ex - 1.4:.1f} -2.4l2.8 2.8m0-2.8l-2.8 2.8" stroke="{HI}" stroke-width="1.1"/>' for ex in (-2.4, 2.4))
-        b.append(mover(lag, f'<path d="{octagon}" fill="{color}"/>{eyes}'
-                            f'<g class="ko" style="animation:scare {loop:.2f}s step-end {start:.2f}s infinite">'
-                            f'<path d="{octagon}" fill="{DIM}"/>{crashed}</g>'))
-    # the muncher faces right; offset-rotate turns it toward wherever it is heading
-    b.append(mover(0, f'<path d="M{-h2:.1f} {-h2:.1f}H{h2:.1f}V{-h2 / 3:.1f}L0 0L{h2:.1f} {h2 / 3:.1f}V{h2:.1f}H{-h2:.1f}Z" fill="{CYN}"/>'
-                      f'<rect x="{-h2:.1f}" y="{-h2:.1f}" width="{2 * h2:.1f}" height="{2 * h2:.1f}" rx="2" fill="{CYN}" '
-                      f'style="animation:jaw {tick * 4:.2f}s step-end infinite"/>'
-                      f'<rect x="-1.5" y="{-h2 + 2:.1f}" width="2.5" height="2.5" fill="{BG}"/>', "mv head"))
-    b.append("</g>")
-    ly = round(top + 7 * step + 16)
-    cell, gap = 11, 3  # legend swatches stay small
-    lx = W - 36 - len(levels) * (cell + gap) - 4 - 4 * cw(12)
-    b.append(text(lx - 5 * cw(12), ly + 9, [("less", "d")], fs=12))
-    for i, c in enumerate(levels):
-        b.append(f'<rect x="{lx + i * (cell + gap)}" y="{ly}" width="{cell}" height="{cell}" rx="2" fill="{c}"/>')
-    b.append(text(lx + len(levels) * (cell + gap) + 4, ly + 9, [("more", "d")], fs=12))
-    return svg(h, b, f"GitHub stats. {total:,} contributions since {since:%B %Y}. Current streak {plural(cur, 'day')}, "
-                     f"longest streak {plural(best[0], 'day')}. {repos['totalCount']} public repos, {plural(stars, 'star')}, "
-                     f"{plural(user['followers']['totalCount'], 'follower')}. {coll['totalCommitContributions']:,} commits, "
-                     f"{coll['totalPullRequestContributions']:,} pull requests and {coll['totalIssueContributions']:,} issues in the last year. "
-                     "Contributions per month: " + ", ".join(f"{dt.date(y, m, 1):%b} {v:,}" for (y, m), v in zip(months, series)) + ".")
+    # ---- recently pushed
+    rx = 24 + lw + 12
+    body = [text(rx + 16, cy + 24, [("recently pushed", "d")], fs=12)]
+    for i, r in enumerate(recent):
+        y, num = cy + 51 + i * 35, f"{r['stargazerCount']:,}"
+        sx = rx + rw - 16 - len(num) * cw(11)
+        room = int((sx - 20 - rx - 16) / cw(11))
+        name = r["name"] if len(r["name"]) <= room else r["name"][:room - 1] + "…"
+        body += [text(rx + 16, y, [(name, "t")], fs=11), text(rx + 16, y + 13, [(day(r["pushedAt"]), "d")], fs=10),
+                 icon("star", sx - 15, y - 3, 11), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
+    card(rx, cy, rw, ch, 1.5, body)
+
+    hidden = "" if private is None else f"{plural(private, 'private repo')}, "
+    return svg(h, b, f"GitHub stats. {plural(total, 'contribution')} in the last year. {plural(repos['totalCount'], 'public repo')}, {hidden}"
+                     f"{plural(stars, 'star')}, {plural(followers, 'follower')}. Best day {best['contributionCount']:,} on {day(best['date'])}, "
+                     f"longest streak {plural(longest, 'day')}, current streak {plural(current, 'day')}, {active} active days. "
+                     "Recently pushed: " + ", ".join(r["name"] for r in recent) + ".")
 
 
 README = Path(__file__).parent.parent / "README.md"
