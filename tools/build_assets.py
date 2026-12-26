@@ -64,11 +64,11 @@ BAR_H = 34
 TOP = BAR_H + 30  # baseline of the first prompt line
 
 
-def frame(h, title=TITLE, bg=BG, bar=BAR, line=LINE):
+def frame(h, title=TITLE):
     """A terminal window: macOS-style traffic lights on the left, a red (root) terminal icon beside the centered title."""
-    out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="{bg}" stroke="{line}"/>',
-           f'<path d="M0.5 {BAR_H}V6.5a6 6 0 0 1 6-6h{W - 13}a6 6 0 0 1 6 6V{BAR_H}z" fill="{bar}"/>',
-           f'<line x1="0.5" y1="{BAR_H}" x2="{W - 0.5}" y2="{BAR_H}" stroke="{line}"/>']
+    out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="{BG}" stroke="{LINE}"/>',
+           f'<path d="M0.5 {BAR_H}V6.5a6 6 0 0 1 6-6h{W - 13}a6 6 0 0 1 6 6V{BAR_H}z" fill="{BAR}"/>',
+           f'<line x1="0.5" y1="{BAR_H}" x2="{W - 0.5}" y2="{BAR_H}" stroke="{LINE}"/>']
     cy = BAR_H / 2
     # close / minimize / zoom in the standard macOS colors
     out += [f'<circle cx="{20 + i * 20}" cy="{cy}" r="6" fill="{c}"/>' for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"])]
@@ -92,7 +92,7 @@ PROMPT = [("levi@kali", "g b"), (":", "t"), ("~", "bl b"), ("$", "t")]
 PROMPT_LEN = len("".join(p for p, _ in PROMPT)) + 1  # the space before the command
 
 
-def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid="", bg=BG):
+def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid=""):
     """One prompt line. Optionally types `cmd` (list of parts) with a stepping cover + cursor."""
     out = [text(x, y, PROMPT, cls="a", style=appear(t, 0.01))]
     if cmd:
@@ -102,7 +102,7 @@ def prompt(x, y, t, cmd=None, type_start=None, type_dur=None, kid="", bg=BG):
         out.append(text(cx, y, cmd))
         out.append(f"<style>@keyframes ty{kid}{{to{{transform:translateX({dist:.1f}px)}}}}</style>")
         mv = f"animation:ty{kid} {type_dur}s steps({n}) {type_start}s forwards"
-        out.append(f'<rect class="cv" x="{cx - 1}" y="{y - 15}" width="{dist + 4:.1f}" height="20" fill="{bg}" style="{mv}"/>')
+        out.append(f'<rect class="cv" x="{cx - 1}" y="{y - 15}" width="{dist + 4:.1f}" height="20" fill="{BG}" style="{mv}"/>')
         out.append(f'<g style="{mv}"><rect class="cur" x="{cx}" y="{y - 12}" width="{cw(14):.1f}" height="16" '
                    f'fill="{TXT}" opacity="0" style="animation:vis {type_dur + 0.2}s linear {type_start}s"/></g>')
     return out
@@ -248,11 +248,8 @@ def neofetch():
 # ---------------------------------------------------------------- stats
 USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
-# the portfolio's dark theme (levi-portfolio/src/index.css), so the panel matches its "GitHub stats" section
-P_BG, P_BAR, P_LINE = "#09080f", "#110e1c", "#29243b"
-P_CARD, P_CELL, P_FG, P_DIM = "#12101d", "#1c172e", "#efecf8", "#9f98b8"
-ACCENT, PURPLE, INDIGO = "#a78bfa", "#c084fc", "#818cf8"
-LEVELS = {"NONE": 0, "FIRST_QUARTILE": .3, "SECOND_QUARTILE": .55, "THIRD_QUARTILE": .78, "FOURTH_QUARTILE": 1}
+# GitHub's dark-mode contribution greens
+LEVELS = {"NONE": "#21262d", "FIRST_QUARTILE": "#0e4429", "SECOND_QUARTILE": "#006d32", "THIRD_QUARTILE": "#26a641", "FOURTH_QUARTILE": "#39d353"}
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -350,19 +347,17 @@ def stats():
     rw = 184  # "recently pushed" card
     lw = W - 48 - 12 - rw
     h = cy + ch + 24
-    b = frame(h, bg=P_BG, bar=P_BAR, line=P_LINE)
-    b.append(f'<style>.t{{fill:{P_FG}}}.d{{fill:{P_DIM}}}.h{{fill:{P_FG}}}.g{{fill:{PURPLE}}}.bl{{fill:{INDIGO}}}</style>'
-             f'<defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#1b162c"/><stop offset="1" stop-color="{P_CARD}"/></linearGradient></defs>')
-    b += prompt(24, TOP, 0.1, [("gh", "g"), (f" stats {USER}", "t")], 0.3, 0.6, "g", bg=P_BG)
+    b = frame(h)
+    b += prompt(24, TOP, 0.1, [("gh", "g"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
 
     def card(x, y, w, hh, t, body):
-        """A glass card: gradient fill, violet border and a light top edge."""
+        """A rounded card in the title bar's color."""
         b.append(f'<g class="a" style="{appear(t, 0.35)}">'
-                 f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="url(#glass)" stroke="{ACCENT}" stroke-opacity=".24"/>'
-                 f'<path d="M{x + 12:.1f} {y + 1}H{x + w - 12:.1f}" stroke="#fff" stroke-opacity=".12"/>{"".join(body)}</g>')
+                 f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="{BAR}" stroke="{LINE}"/>'
+                 f'{"".join(body)}</g>')
 
-    def icon(name, x, y, size):
-        return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{ACCENT}"/>'
+    def icon(name, x, y, size, color=BLU):
+        return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{color}"/>'
 
     # ---- number tiles
     tiles = [("commit", "contributions", total), ("book", "public repos", repos["totalCount"]), ("lock", "private repos", private),
@@ -372,7 +367,7 @@ def stats():
     for i, (ic, label, value) in enumerate(tiles):
         x = 24 + i * (tw + 10)
         card(x, ty, tw, th, 0.9 + i * 0.08, [
-            f'<rect x="{x + 12:.1f}" y="{ty + 14}" width="34" height="34" rx="8" fill="{P_BG}" stroke="{P_LINE}"/>',
+            f'<rect x="{x + 12:.1f}" y="{ty + 14}" width="34" height="34" rx="8" fill="{BG}" stroke="{LINE}"/>',
             icon(ic, x + 20, ty + 22, 18),
             text(round(x + 56, 1), ty + 30, [(f"{value:,}", "h b")], fs=18),
             text(round(x + 56, 1), ty + 47, [(label, "d")], fs=11)])
@@ -383,14 +378,13 @@ def stats():
     step = (lw - 32 + gap) / len(weeks)
     cell = step - gap
 
-    def square(x, y, size, opacity, extra=""):
-        fill = f'fill="{ACCENT}" fill-opacity="{opacity}"' if opacity else f'fill="{P_CELL}" stroke="{ACCENT}" stroke-opacity=".12" stroke-width=".6"'
-        return f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="2" {fill}{extra}/>'
+    def square(x, y, size, fill, extra=""):
+        return f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="2" fill="{fill}"{extra}/>'
 
     body = [text(x0, cy + 24, [("contribution graph", "d")], fs=12)]
     lx = 24 + lw - 16 - 4 * cw(11) - 5 * 13 - 4
     body.append(text(round(lx - 5 * cw(11), 1), cy + 24, [("less", "d")], fs=11))
-    body += [square(lx + i * 13, cy + 15, 10, o) for i, o in enumerate(LEVELS.values())]
+    body += [square(lx + i * 13, cy + 15, 10, c) for i, c in enumerate(LEVELS.values())]
     body.append(text(round(lx + 5 * 13 + 4, 1), cy + 24, [("more", "d")], fs=11))
     shown = None
     for wi, w in enumerate(weeks):
@@ -414,7 +408,7 @@ def stats():
     for wi, w in enumerate(weeks):
         for r, d in w.items():
             x, y = x0 + wi * step, top + r * step
-            body.append(square(x, y, cell, 0))
+            body.append(square(x, y, cell, LEVELS["NONE"]))
             if d["contributionCount"]:
                 css.append(f"@keyframes e{len(css)}{{{eaten[wi, r]:.2f}%,100%{{opacity:0}}}}")
                 food.append(square(x, y, cell, LEVELS[d["contributionLevel"]],
@@ -431,7 +425,7 @@ def stats():
 
     # ---- summary row under the graph
     sy = round(top + 7 * step + 18)
-    body.append(f'<path d="M{x0} {sy}H{24 + lw - 16}" stroke="{P_LINE}"/>')
+    body.append(f'<path d="M{x0} {sy}H{24 + lw - 16}" stroke="{LINE}"/>')
     summary = [("best day", f"{best['contributionCount']:,}", day(best["date"])), ("longest streak", f"{longest}d", "in a row"),
                ("current streak", f"{current}d", "still going" if current else "start again"), ("active days", f"{active}", f"of {len(days)}")]
     for i, (label, value, note) in enumerate(summary):
@@ -450,7 +444,7 @@ def stats():
         room = int((sx - 20 - rx - 16) / cw(11))
         name = r["name"] if len(r["name"]) <= room else r["name"][:room - 1] + "…"
         body += [text(rx + 16, y, [(name, "t")], fs=11), text(rx + 16, y + 13, [(day(r["pushedAt"]), "d")], fs=10),
-                 icon("star", sx - 15, y - 3, 11), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
+                 icon("star", sx - 15, y - 3, 11, YEL), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
     card(rx, cy, rw, ch, 1.5, body)
 
     hidden = "" if private is None else f"{plural(private, 'private repo')}, "
