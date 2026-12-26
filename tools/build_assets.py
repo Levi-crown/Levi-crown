@@ -217,7 +217,7 @@ def neofetch():
     rows = [
         ("Role", "AI-assisted full-stack developer"),
         ("OS", "Linux, Windows"),
-        ("Security", "Burp Suite, Metasploit, Nmap"),
+        ("Security", "Burp Suite, Metasploit, Nmap, Wireshark"),
         ("AI", "Claude Code, Gemini, Codex, Cursor"),
         ("Certs", "Cisco Ethical Hacker, Endpoint Security"),
         ("Level", "always learning"),
