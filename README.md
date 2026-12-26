@@ -86,6 +86,24 @@
 <p><img src="./assets/badges/android-748250.svg" alt="Android"/></p>
 <p><a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/badges/spotibai-tour.svg" alt="View tour (undone project)"/></a></p>
 </td>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/Coren"><img src="./assets/logos/coren.svg" width="56" height="56" align="left" alt="Coren logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Coren">Coren</a></h3>
+<br clear="left"/>
+<p>Turn a Raspberry Pi into your own PostgreSQL host, managed from the browser with a table editor and SQL editor. Coren Cloud is for anyone without a Pi yet. Not finished yet. (ongoing project)</p>
+<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/postgresql-2cde3f.svg" alt="PostgreSQL"/> <img src="./assets/badges/svelte-87f20c.svg" alt="Svelte"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/linux-2fb1f8.svg" alt="Linux"/></p>
+<p><a href="https://github.com/Levi-crown/Coren"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/Hostora"><img src="./assets/logos/hostora.svg" width="56" height="56" align="left" alt="Hostora logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Hostora">Hostora</a></h3>
+<br clear="left"/>
+<p>Turn a Raspberry Pi into your own web hosting server for websites and apps, with custom domains and automatic HTTPS. Hostora Cloud is for anyone without a Pi yet. Not finished yet. (ongoing project)</p>
+<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/bun-6f8432.svg" alt="Bun"/> <img src="./assets/badges/svelte-87f20c.svg" alt="Svelte"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/tailwindcss-129786.svg" alt="Tailwind CSS"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/linux-2fb1f8.svg" alt="Linux"/></p>
+<p><a href="https://github.com/Levi-crown/Hostora"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
+</td>
 <td width="50%" valign="top"></td>
 </tr>
 </table>
