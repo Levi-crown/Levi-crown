@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><title>Ako Ang Bagyo</title>
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c252e"/><stop offset="1" stop-color="#4b647b"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".95"/><stop offset="1" stop-color="#f0c680" stop-opacity=".3"/></linearGradient>
+<clipPath id="c"><rect width="112" height="112" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="112" height="112" fill="url(#s)"/>
+<path d="M56 6 16 92h80z" fill="url(#l)"/>
+<rect y="91" width="112" height="21" fill="#10161d"/>
+<ellipse cx="56" cy="92" rx="40" ry="5" fill="#f0c680" opacity=".55"/>
+<g stroke="#c9dcec" stroke-width="2.6" stroke-linecap="round" opacity=".75"><path d="m14 18-4 13M30 38l-4 13M12 60 8 73M98 14l-4 13M86 38l-4 13M104 54l-4 13"/></g>
+<g fill="none" stroke="#0b0f14" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M57 43 54 66M56 48 45 57l3 11M56 48l11 8 7 8M54 66l11 11 2 14M54 66 47 79 36 89"/></g>
+<circle cx="59" cy="31" r="12.5" fill="#0b0f14"/>
+</g></svg>

@@ -105,11 +105,11 @@
 <p><a href="https://github.com/Levi-crown/Hostora"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/logos/ako-ang-bagyo.svg" width="56" height="56" align="left" alt="Ako Ang Bagyo logo"/></a>
+<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/logos/ako-ang-bagyo-v2.svg" width="56" height="56" align="left" alt="Ako Ang Bagyo logo"/></a>
 <h3><a href="https://github.com/Levi-crown/ako-ang-bagyo">Ako Ang Bagyo</a></h3>
 <br clear="left"/>
-<p>The stickman music video that plays on my portfolio, drawn live in the browser with JavaScript and Canvas. Made for the song "Ako Ang Bagyo" by SHEAN.</p>
-<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
+<p>The stickman music video that plays on my portfolio, made with Python, JavaScript, and Canvas for the song "Ako Ang Bagyo" by SHEAN.</p>
+<p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
 <p><a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 </tr>
