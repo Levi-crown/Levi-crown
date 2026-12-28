@@ -79,20 +79,20 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/logos/spotibai-red.png" width="56" height="56" align="left" alt="Spotibai logo"/></a>
-<h3><a href="https://github.com/Levi-crown/Spotibai">Spotibai</a></h3>
+<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/35/ca/5835cacb-befb-95f1-996c-589dd0c7f600/708208081837_cover.jpg/200x200bb.jpg" width="56" height="56" align="left" alt="Ako Ang Bagyo single cover by SHEAN"/></a>
+<h3><a href="https://github.com/Levi-crown/ako-ang-bagyo">Ako Ang Bagyo</a></h3>
 <br clear="left"/>
-<p>A reverse-engineered Spotify Android app with playlists, search, synced lyrics, local audio playback, offline downloads, and a 5-band equalizer. Ad-free and not finished yet. (undone project)</p>
-<p><img src="./assets/badges/android-748250.svg" alt="Android"/></p>
-<p><a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/badges/spotibai-tour.svg" alt="View tour (undone project)"/></a></p>
+<p>The stickman music video that plays on my portfolio, made with Python, JavaScript, and Canvas for the song "Ako Ang Bagyo" by SHEAN.</p>
+<p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
+<p><a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/Coren"><img src="./assets/logos/coren.svg" width="56" height="56" align="left" alt="Coren logo"/></a>
-<h3><a href="https://github.com/Levi-crown/Coren">Coren</a></h3>
+<a href="https://github.com/Levi-crown/utos-extension"><img src="./assets/logos/utos.svg" width="56" height="56" align="left" alt="Utos logo"/></a>
+<h3><a href="https://github.com/Levi-crown/utos-extension">Utos</a></h3>
 <br clear="left"/>
-<p>Turn a Raspberry Pi into your own PostgreSQL host, managed from the browser with a table editor and SQL editor. Coren Cloud is for anyone without a Pi yet. Not finished yet. (ongoing project)</p>
-<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/postgresql-2cde3f.svg" alt="PostgreSQL"/> <img src="./assets/badges/svelte-87f20c.svg" alt="Svelte"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/linux-2fb1f8.svg" alt="Linux"/></p>
-<p><a href="https://github.com/Levi-crown/Coren"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
+<p>Browser side panel that lets your AI see, click and type in the page you have open. Works with your ChatGPT, Gemini or Claude account, an API key, or a local model. (beta)</p>
+<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/chromium-61u7os.svg" alt="Chromium"/> <img src="./assets/badges/mcp-61u7os.svg" alt="Model Context Protocol"/></p>
+<p><a href="https://github.com/Levi-crown/utos-extension/releases"><img src="./assets/badges/download-beta-61u7os.svg" alt="Download the beta"/></a></p>
 </td>
 </tr>
 <tr>
@@ -105,22 +105,22 @@
 <p><a href="https://github.com/Levi-crown/Hostora"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/35/ca/5835cacb-befb-95f1-996c-589dd0c7f600/708208081837_cover.jpg/200x200bb.jpg" width="56" height="56" align="left" alt="Ako Ang Bagyo single cover by SHEAN"/></a>
-<h3><a href="https://github.com/Levi-crown/ako-ang-bagyo">Ako Ang Bagyo</a></h3>
+<a href="https://github.com/Levi-crown/Coren"><img src="./assets/logos/coren.svg" width="56" height="56" align="left" alt="Coren logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Coren">Coren</a></h3>
 <br clear="left"/>
-<p>The stickman music video that plays on my portfolio, made with Python, JavaScript, and Canvas for the song "Ako Ang Bagyo" by SHEAN.</p>
-<p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
-<p><a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
+<p>Turn a Raspberry Pi into your own PostgreSQL host, managed from the browser with a table editor and SQL editor. Coren Cloud is for anyone without a Pi yet. Not finished yet. (ongoing project)</p>
+<p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/postgresql-2cde3f.svg" alt="PostgreSQL"/> <img src="./assets/badges/svelte-87f20c.svg" alt="Svelte"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/linux-2fb1f8.svg" alt="Linux"/></p>
+<p><a href="https://github.com/Levi-crown/Coren"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/utos-extension"><img src="./assets/logos/utos.svg" width="56" height="56" align="left" alt="Utos logo"/></a>
-<h3><a href="https://github.com/Levi-crown/utos-extension">Utos</a></h3>
+<a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/logos/spotibai-red.png" width="56" height="56" align="left" alt="Spotibai logo"/></a>
+<h3><a href="https://github.com/Levi-crown/Spotibai">Spotibai</a></h3>
 <br clear="left"/>
-<p>Browser side panel that lets your AI see, click and type in the page you have open. Works with your ChatGPT, Gemini or Claude account, an API key, or a local model. (beta)</p>
-<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/chromium-61u7os.svg" alt="Chromium"/> <img src="./assets/badges/mcp-61u7os.svg" alt="Model Context Protocol"/></p>
-<p><a href="https://github.com/Levi-crown/utos-extension/releases"><img src="./assets/badges/download-beta-61u7os.svg" alt="Download the beta"/></a></p>
+<p>A reverse-engineered Spotify Android app with playlists, search, synced lyrics, local audio playback, offline downloads, and a 5-band equalizer. Ad-free and not finished yet. (undone project)</p>
+<p><img src="./assets/badges/android-748250.svg" alt="Android"/></p>
+<p><a href="https://github.com/Levi-crown/Spotibai"><img src="./assets/badges/spotibai-tour.svg" alt="View tour (undone project)"/></a></p>
 </td>
 <td width="50%"></td>
 </tr>
