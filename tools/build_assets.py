@@ -18,9 +18,9 @@ OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
 # the portfolio's dark theme (src/index.css in levi-portfolio): storm slate, lamplight yellow, mist blue
-BG, BAR, LINE = "#1c252e", "#25303a", "#3c4a57"
-TXT, DIM, HI = "#d3dbe3", "#a8b5c1", "#e6ebf0"
-YEL, BLU = "#f0c680", "#9dbdd8"
+BG, BAR, LINE = "#282827", "#31312f", "#4a4946"
+TXT, DIM, HI = "#d6d3cc", "#b3b0a9", "#e6e4df"
+YEL, BLU = "#e0b56c", "#c9c6bf"
 W = 840
 FONT = "'JetBrains Mono','Fira Code','Cascadia Mono',Consolas,'DejaVu Sans Mono',Menlo,monospace"
 
@@ -129,13 +129,13 @@ def mascot():
             + radial("mFace", [(0, "#ffffff"), (.65, "#e3e8ee"), (1, "#a9b2bc")], cx=".42", cy=".35")
             + radial("mEye", [(0, "#ffffff"), (.7, "#eef1f4"), (1, "#a7b0ba")], cx=".4", cy=".35")
             + radial("mGold", [(0, "#ffd889"), (.55, "#f2a51f"), (1, "#a86200")], cx=".4", cy=".3")
-            + radial("mGlow", [(0, "#5f86a6"), (.55, "#36526a"), (1, BG)], cx=".5", cy=".5", r=".5")
+            + radial("mGlow", [(0, "#77746d"), (.55, "#4a4946"), (1, BG)], cx=".5", cy=".5", r=".5")
             + radial("mShirt", [(0, "#fbe3b4"), (.55, "#dca652"), (1, "#7a5218")], cx=".35", cy=".2", r=".9")
             + linear("mApple", [(0, "#ffffff"), (.5, "#d3d9e0"), (1, "#8d97a2")])
             + linear("mDroid", [(0, "#7cf5b4"), (.5, "#3ddc84"), (1, "#169a52")])
             + '<linearGradient id="mWin" gradientUnits="userSpaceOnUse" x1="107" y1="146" x2="143" y2="182"><stop offset="0" stop-color="#4cc2ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient>'
             + '<radialGradient id="mShade" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#2e1d06" stop-opacity="0"/><stop offset="1" stop-color="#2e1d06" stop-opacity=".55"/></radialGradient>'
-            + linear("mKali", [(0, "#9dbdd8"), (1, "#4f7390")])
+            + linear("mKali", [(0, "#dedbd4"), (1, "#8c8982")])
             + '<filter id="mDrop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".55"/></filter>'
             + '<filter id="mBlur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>'
             + f'<path id="mA" transform="translate(12 126) scale(2.2)" d="{LOGOS["apple"]}"/>'
@@ -239,7 +239,7 @@ def neofetch():
         st = appear(1.0 + i * 0.05, 0.01)
         b.append(text(ix, y, [(k + ":", "bl b")], cls="a", style=st))
         b.append(text(vx, y, v, cls="a", style=st))
-    ansi = ["#3c4a57", "#b98a5e", "#e2a06e", YEL, "#fbe3b4", BLU, "#6f8ba5", HI]
+    ansi = ["#4a4946", "#6e6c66", "#8c8982", "#b3b0a9", BLU, HI, "#a8854c", YEL]
     for i, c in enumerate(ansi):
         b.append(f'<rect class="a" x="{ix + i * 30}" y="{y0 + len(rows) * lh - 6}" width="30" height="16" fill="{c}" style="{appear(1.0 + len(rows) * 0.05, 0.01)}"/>')
     return svg(h, b, "neofetch: " + ". ".join(f"{k} {v}" for k, v in rows) + ".")
@@ -249,7 +249,7 @@ def neofetch():
 USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
 # the portfolio's heatmap: 30, 55, 78 and 100% lamplight over the card
-LEVELS = {"NONE": "#2f3c48", "FIRST_QUARTILE": "#625d4f", "SECOND_QUARTILE": "#958260", "THIRD_QUARTILE": "#c3a571", "FOURTH_QUARTILE": YEL}
+LEVELS = {"NONE": "#3a3a38", "FIRST_QUARTILE": "#63615c", "SECOND_QUARTILE": "#8c8982", "THIRD_QUARTILE": "#b5b2ab", "FOURTH_QUARTILE": HI}
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -356,7 +356,7 @@ def stats():
                  f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="{BAR}" stroke="{LINE}"/>'
                  f'{"".join(body)}</g>')
 
-    def icon(name, x, y, size, color=YEL):
+    def icon(name, x, y, size, color=HI):
         return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{color}"/>'
 
     # ---- number tiles
