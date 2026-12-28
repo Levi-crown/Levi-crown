@@ -17,17 +17,17 @@ from xml.sax.saxutils import escape
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
-# GitHub dark background, GitHub "dimmed" ANSI palette for terminal colors
-BG, BAR, LINE = "#0d1117", "#161b22", "#30363d"
-TXT, DIM, HI = "#adbac7", "#768390", "#cdd9e5"
-RED, GRN, YEL, BLU, MAG, CYN = "#e5534b", "#57ab5a", "#daaa3f", "#539bf5", "#b083f0", "#39c5cf"
+# the portfolio's dark theme (src/index.css in levi-portfolio): storm slate, lamplight yellow, mist blue
+BG, BAR, LINE = "#1c252e", "#25303a", "#3c4a57"
+TXT, DIM, HI = "#d3dbe3", "#a8b5c1", "#e6ebf0"
+YEL, BLU = "#f0c680", "#9dbdd8"
 W = 840
 FONT = "'JetBrains Mono','Fira Code','Cascadia Mono',Consolas,'DejaVu Sans Mono',Menlo,monospace"
 
 BASE_CSS = f"""
 text{{font-family:{FONT};white-space:pre}}
 .t{{fill:{TXT}}} .d{{fill:{DIM}}} .h{{fill:{HI}}} .b{{font-weight:700}}
-.o{{fill:#f0883e}} .r{{fill:{RED}}} .g{{fill:{GRN}}} .y{{fill:{YEL}}} .bl{{fill:{BLU}}} .m{{fill:{MAG}}} .c{{fill:{CYN}}}
+.y{{fill:{YEL}}} .bl{{fill:{BLU}}}
 .a{{opacity:0}}
 @keyframes in{{to{{opacity:1}}}}
 @keyframes vis{{0%,100%{{opacity:1}}}}
@@ -65,7 +65,7 @@ TOP = BAR_H + 30  # baseline of the first prompt line
 
 
 def frame(h, title=TITLE):
-    """A terminal window: macOS-style traffic lights on the left, a red (root) terminal icon beside the centered title."""
+    """A terminal window: macOS-style traffic lights on the left, a terminal icon beside the centered title."""
     out = [f'<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="6" fill="{BG}" stroke="{LINE}"/>',
            f'<path d="M0.5 {BAR_H}V6.5a6 6 0 0 1 6-6h{W - 13}a6 6 0 0 1 6 6V{BAR_H}z" fill="{BAR}"/>',
            f'<line x1="0.5" y1="{BAR_H}" x2="{W - 0.5}" y2="{BAR_H}" stroke="{LINE}"/>']
@@ -74,8 +74,8 @@ def frame(h, title=TITLE):
     out += [f'<circle cx="{20 + i * 20}" cy="{cy}" r="6" fill="{c}"/>' for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"])]
     tl = len(title) * cw(12)
     tx = W / 2 - (tl + 26) / 2  # icon + gap + title, centered as one unit
-    out.append(f'<g transform="translate({tx - 14.5:.1f} 0)"><rect x="14.5" y="10.5" width="18" height="14" rx="2.5" fill="none" stroke="{RED}" stroke-width="1.3"/>'
-               f'<path d="M18.5 14.5l3 2.5-3 2.5M23 20.5h5" fill="none" stroke="{RED}" stroke-width="1.3" '
+    out.append(f'<g transform="translate({tx - 14.5:.1f} 0)"><rect x="14.5" y="10.5" width="18" height="14" rx="2.5" fill="none" stroke="{YEL}" stroke-width="1.3"/>'
+               f'<path d="M18.5 14.5l3 2.5-3 2.5M23 20.5h5" fill="none" stroke="{YEL}" stroke-width="1.3" '
                f'stroke-linecap="round" stroke-linejoin="round"/></g>')
     out.append(text(tx + 26, 21.5, [(title, "d")], fs=12))
     return out
@@ -87,8 +87,8 @@ def svg(h, body, label):
             f'<style>{BASE_CSS}</style>' + "".join(body) + "</svg>")
 
 
-# the classic bash prompt: bold green user@host, bold blue path
-PROMPT = [("levi@kali", "g b"), (":", "t"), ("~", "bl b"), ("$", "t")]
+# the portfolio's prompt: lamplight user@host, mist blue path
+PROMPT = [("levi@kali", "y b"), (":", "t"), ("~", "bl b"), ("$", "t")]
 PROMPT_LEN = len("".join(p for p, _ in PROMPT)) + 1  # the space before the command
 
 
@@ -114,7 +114,7 @@ LOGOS = {p.stem: re.search(r' d="([^"]+)"', p.read_text(encoding="utf-8")).group
 
 
 def mascot():
-    """A shaded, 3D-looking Tux in a purple beanie (GitHub mark) and tee (Windows logo) holding the Apple and Android logos, the Kali dragon glowing behind.
+    """A shaded, 3D-looking Tux in a yellow beanie (GitHub mark) and tee (Windows logo) holding the Apple and Android logos, the Kali dragon glowing behind.
     Drawn in a 250 x 240 box. The logos are extruded (stacked offset copies); only the eyes move (Tux blinks)."""
     def radial(id_, stops, cx=".35", cy=".3", r=".75"):
         return (f'<radialGradient id="{id_}" cx="{cx}" cy="{cy}" r="{r}">'
@@ -129,13 +129,13 @@ def mascot():
             + radial("mFace", [(0, "#ffffff"), (.65, "#e3e8ee"), (1, "#a9b2bc")], cx=".42", cy=".35")
             + radial("mEye", [(0, "#ffffff"), (.7, "#eef1f4"), (1, "#a7b0ba")], cx=".4", cy=".35")
             + radial("mGold", [(0, "#ffd889"), (.55, "#f2a51f"), (1, "#a86200")], cx=".4", cy=".3")
-            + radial("mGlow", [(0, "#367bf0"), (.55, "#1d4ea6"), (1, BG)], cx=".5", cy=".5", r=".5")
-            + radial("mShirt", [(0, "#b58cf5"), (.55, "#7646d0"), (1, "#3a1a78")], cx=".35", cy=".2", r=".9")
+            + radial("mGlow", [(0, "#5f86a6"), (.55, "#36526a"), (1, BG)], cx=".5", cy=".5", r=".5")
+            + radial("mShirt", [(0, "#fbe3b4"), (.55, "#dca652"), (1, "#7a5218")], cx=".35", cy=".2", r=".9")
             + linear("mApple", [(0, "#ffffff"), (.5, "#d3d9e0"), (1, "#8d97a2")])
             + linear("mDroid", [(0, "#7cf5b4"), (.5, "#3ddc84"), (1, "#169a52")])
             + '<linearGradient id="mWin" gradientUnits="userSpaceOnUse" x1="107" y1="146" x2="143" y2="182"><stop offset="0" stop-color="#4cc2ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient>'
-            + '<radialGradient id="mShade" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#12062e" stop-opacity="0"/><stop offset="1" stop-color="#12062e" stop-opacity=".55"/></radialGradient>'
-            + linear("mKali", [(0, "#6aa8ff"), (1, "#1d4ea6")])
+            + '<radialGradient id="mShade" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#2e1d06" stop-opacity="0"/><stop offset="1" stop-color="#2e1d06" stop-opacity=".55"/></radialGradient>'
+            + linear("mKali", [(0, "#9dbdd8"), (1, "#4f7390")])
             + '<filter id="mDrop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".55"/></filter>'
             + '<filter id="mBlur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>'
             + f'<path id="mA" transform="translate(12 126) scale(2.2)" d="{LOGOS["apple"]}"/>'
@@ -169,7 +169,7 @@ def mascot():
                       f'<path d="{d}" stroke="#fff" stroke-opacity=".1" stroke-width="4" transform="translate(0 -3)"/>'
                       # short sleeve: the first stretch of the same path in shirt colour, with a dark hem
                       f'<path d="{d}" pathLength="1" stroke-dasharray=".3 1" stroke="{shirt}" stroke-width="20" stroke-linecap="butt"/>'
-                      f'<path d="{d}" pathLength="1" stroke-dasharray="0 .29 .012 1" stroke="#2a1158" stroke-width="20" stroke-linecap="butt"/>'
+                      f'<path d="{d}" pathLength="1" stroke-dasharray="0 .29 .012 1" stroke="#4a300c" stroke-width="20" stroke-linecap="butt"/>'
                       for d in arm_ps) + "</g>")
     tux = (f'<ellipse cx="125" cy="228" rx="74" ry="8" fill="#000" opacity=".5" filter="url(#mBlur)"/>'
            f'<g filter="url(#mDrop)">'
@@ -178,11 +178,11 @@ def mascot():
            # crew-neck collar whose lower arc shows below the chin, over a soft shadow the head casts on the tee
            f'<clipPath id="mTorso"><ellipse cx="125" cy="152" rx="53" ry="68"/></clipPath><g clip-path="url(#mTorso)">'
            f'<path d="M60 80H190V194Q125 212 60 194z" fill="{shirt}"/>'
-           f'<path d="M90 120Q81 128 77 140M160 120Q169 128 173 140" fill="none" stroke="#2a1158" stroke-opacity=".4" stroke-width="1.5"/>'
-           f'<ellipse cx="125" cy="131" rx="36" ry="9" fill="#1c0b40" opacity=".3" filter="url(#mBlur)"/>'
-           f'<ellipse cx="125" cy="94" rx="41" ry="38" fill="none" stroke="#7446cc" stroke-width="7"/>'
-           f'<ellipse cx="125" cy="94" rx="44.5" ry="41.5" fill="none" stroke="#3a1a78" stroke-opacity=".45" stroke-width="1"/>'
-           f'<path d="M66 193Q125 210 184 193" fill="none" stroke="#2a1158" stroke-width="2.5"/>'
+           f'<path d="M90 120Q81 128 77 140M160 120Q169 128 173 140" fill="none" stroke="#4a300c" stroke-opacity=".4" stroke-width="1.5"/>'
+           f'<ellipse cx="125" cy="131" rx="36" ry="9" fill="#2e1d06" opacity=".3" filter="url(#mBlur)"/>'
+           f'<ellipse cx="125" cy="94" rx="41" ry="38" fill="none" stroke="#d29c48" stroke-width="7"/>'
+           f'<ellipse cx="125" cy="94" rx="44.5" ry="41.5" fill="none" stroke="#7a5218" stroke-opacity=".45" stroke-width="1"/>'
+           f'<path d="M66 193Q125 210 184 193" fill="none" stroke="#4a300c" stroke-width="2.5"/>'
            f'<path d="M80 130c-4 20-4 44 2 62M170 130c4 20 4 44-2 62" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/></g>'
            # the print takes the tee's light: slightly translucent, then the same edge shading laid over tee and print
            + '<g opacity=".9">' + "".join(f'<rect x="{107 + dx}" y="{146 + dy}" width="17" height="17" rx="1" fill="url(#mWin)"/>' for dx in (0, 19) for dy in (0, 19)) + "</g>"
@@ -195,18 +195,18 @@ def mascot():
            f'<path d="M108 106c9-7 25-7 34 0-4 9-12 13-17 13s-13-4-17-13z" fill="url(#mGold)"/>'
            f'<path d="M111 107c8 3 20 3 28 0" fill="none" stroke="#8a5200" stroke-width="1.2"/>'
            f'<ellipse cx="102" cy="216" rx="24" ry="10" fill="url(#mGold)"/><ellipse cx="148" cy="216" rx="24" ry="10" fill="url(#mGold)"/>'
-           # knit beanie in the tee's purple: a domed crown over the head, a ribbed fold-up cuff across the brow
+           # knit beanie in the tee's yellow: a domed crown over the head, a ribbed fold-up cuff across the brow
            # with the GitHub mark on its front. Clipped to the head plus a dome above it, so it hugs the head and
            # nothing sticks out past its sides
            f'<clipPath id="mHat"><ellipse cx="125" cy="92" rx="38.5" ry="36.5"/><ellipse cx="125" cy="72" rx="31" ry="33"/></clipPath>'
            f'<g clip-path="url(#mHat)"><path d="M80 86V30H170V86Z" fill="{shirt}"/>'
-           f'<path d="M106 44Q104 60 104 72M125 40V72M144 44Q146 60 146 72" fill="none" stroke="#2a1158" stroke-opacity=".3" stroke-width="1.5"/>'
+           f'<path d="M106 44Q104 60 104 72M125 40V72M144 44Q146 60 146 72" fill="none" stroke="#4a300c" stroke-opacity=".3" stroke-width="1.5"/>'
            f'<clipPath id="mCuff"><path d="M83 69Q125 58 167 69L168 86Q125 75 82 86Z"/></clipPath>'
-           f'<g clip-path="url(#mCuff)"><rect x="80" y="55" width="90" height="35" fill="#6a3cc4"/>'
-           + "".join(f'<path d="M{x} 55V90" stroke="#2a1158" stroke-opacity=".35" stroke-width="1.2"/>' for x in range(86, 168, 5))
+           f'<g clip-path="url(#mCuff)"><rect x="80" y="55" width="90" height="35" fill="#c48c38"/>'
+           + "".join(f'<path d="M{x} 55V90" stroke="#4a300c" stroke-opacity=".35" stroke-width="1.2"/>' for x in range(86, 168, 5))
            + f'<rect x="80" y="55" width="90" height="35" fill="url(#mShirt)" opacity=".35"/></g>'
-           f'<path d="M83 69Q125 58 167 69" fill="none" stroke="#2a1158" stroke-opacity=".5" stroke-width="1"/></g>'
-           f'<path transform="translate(118.2 66.8) scale(.57)" d="{LOGOS["github"]}" fill="#f0f3f6"/>'
+           f'<path d="M83 69Q125 58 167 69" fill="none" stroke="#4a300c" stroke-opacity=".5" stroke-width="1"/></g>'
+           f'<path transform="translate(118.2 66.8) scale(.57)" d="{LOGOS["github"]}" fill="{BG}"/>'
            f'</g>')
     logos = extrude("mA", "mApple", "#6b7480") + extrude("mD", "mDroid", "#0f7a3f")
     return f"<style>{css}</style>{defs}{backdrop}{logos}{arms}{tux}"
@@ -226,7 +226,7 @@ def neofetch():
     y0 = TOP + 34 + 44  # output starts under the prompt; header and rule take two lines
     h = y0 + len(rows) * lh + 40
     b = frame(h)
-    b += prompt(24, TOP, 0.1, [("neofetch", "g")], 0.3, 0.5, "n")
+    b += prompt(24, TOP, 0.1, [("neofetch", "y")], 0.3, 0.5, "n")
     # centered on the output block, from the user@host line down to the color bar
     ay = y0 + (len(rows) * lh - 48) / 2 - 120
     b.append(f'<g class="a" transform="translate(22 {ay:.1f})" style="{appear(0.95, 0.3)}">{mascot()}</g>')
@@ -239,7 +239,7 @@ def neofetch():
         st = appear(1.0 + i * 0.05, 0.01)
         b.append(text(ix, y, [(k + ":", "bl b")], cls="a", style=st))
         b.append(text(vx, y, v, cls="a", style=st))
-    ansi = ["#2d333b", RED, GRN, YEL, BLU, MAG, CYN, TXT]
+    ansi = ["#3c4a57", "#b98a5e", "#e2a06e", YEL, "#fbe3b4", BLU, "#6f8ba5", HI]
     for i, c in enumerate(ansi):
         b.append(f'<rect class="a" x="{ix + i * 30}" y="{y0 + len(rows) * lh - 6}" width="30" height="16" fill="{c}" style="{appear(1.0 + len(rows) * 0.05, 0.01)}"/>')
     return svg(h, b, "neofetch: " + ". ".join(f"{k} {v}" for k, v in rows) + ".")
@@ -248,8 +248,8 @@ def neofetch():
 # ---------------------------------------------------------------- stats
 USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
-# GitHub's dark-mode contribution greens
-LEVELS = {"NONE": "#21262d", "FIRST_QUARTILE": "#0e4429", "SECOND_QUARTILE": "#006d32", "THIRD_QUARTILE": "#26a641", "FOURTH_QUARTILE": "#39d353"}
+# the portfolio's heatmap: 30, 55, 78 and 100% lamplight over the card
+LEVELS = {"NONE": "#2f3c48", "FIRST_QUARTILE": "#625d4f", "SECOND_QUARTILE": "#958260", "THIRD_QUARTILE": "#c3a571", "FOURTH_QUARTILE": YEL}
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -348,7 +348,7 @@ def stats():
     lw = W - 48 - 12 - rw
     h = cy + ch + 24
     b = frame(h)
-    b += prompt(24, TOP, 0.1, [("gh", "g"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
+    b += prompt(24, TOP, 0.1, [("gh", "y"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
 
     def card(x, y, w, hh, t, body):
         """A rounded card in the title bar's color."""
@@ -356,7 +356,7 @@ def stats():
                  f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="{BAR}" stroke="{LINE}"/>'
                  f'{"".join(body)}</g>')
 
-    def icon(name, x, y, size, color=BLU):
+    def icon(name, x, y, size, color=YEL):
         return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{color}"/>'
 
     # ---- number tiles
@@ -444,7 +444,7 @@ def stats():
         room = int((sx - 20 - rx - 16) / cw(11))
         name = r["name"] if len(r["name"]) <= room else r["name"][:room - 1] + "…"
         body += [text(rx + 16, y, [(name, "t")], fs=11), text(rx + 16, y + 13, [(day(r["pushedAt"]), "d")], fs=10),
-                 icon("star", sx - 15, y - 3, 11, YEL), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
+                 icon("star", sx - 15, y - 3, 11), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
     card(rx, cy, rw, ch, 1.5, body)
 
     hidden = "" if private is None else f"{plural(private, 'private repo')}, "
