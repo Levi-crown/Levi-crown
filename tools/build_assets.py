@@ -420,7 +420,7 @@ def stats():
     body += food
     body.append(f'<style>{"".join(css)}</style><clipPath id="board"><rect x="25" y="{top - 8}" width="{lw - 2}" height="{7 * step + 12:.1f}"/></clipPath>'
                 f'<g class="game" clip-path="url(#board)"><g class="pac"><g transform="scale({cell * .08:.3f})">'
-                f'<path d="{mouth_open}" fill="{BLU}"><animate attributeName="d" values="{mouth_open};{mouth_shut};{mouth_open}" dur="0.28s" repeatCount="indefinite"/></path>'
+                f'<path d="{mouth_open}" fill="{YEL}"><animate attributeName="d" values="{mouth_open};{mouth_shut};{mouth_open}" dur="0.28s" repeatCount="indefinite"/></path>'
                 f'<circle cx="1.2" cy="-5.4" r="1.5" fill="{BG}"/></g></g></g>')
 
     # ---- summary row under the graph
