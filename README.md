@@ -6,17 +6,6 @@
 
 <table>
 <tr>
-<td colspan="2" valign="top">
-<a href="https://github.com/Levi-crown/utos-extension"><img src="./assets/logos/utos.svg" width="56" height="56" align="left" alt="Utos logo"/></a>
-<h3><a href="https://github.com/Levi-crown/utos-extension">Utos</a></h3>
-<br clear="left"/>
-<p>Browser side panel that lets your AI see, click and type in the page you have open. Use your ChatGPT, Gemini or Claude account, an API key, or a model on your own computer. For Chrome, Edge and other Chromium browsers. Beta.</p>
-<p><a href="https://github.com/Levi-crown/utos-extension"><img src="https://raw.githubusercontent.com/Levi-crown/utos-extension/main/assets/tour/hero.webp" width="100%" alt="Utos opens Wikipedia, searches for Mayon and answers how tall it is"/></a></p>
-<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/chromium-61u7os.svg" alt="Chromium"/> <img src="./assets/badges/mcp-61u7os.svg" alt="Model Context Protocol"/></p>
-<p><a href="https://github.com/Levi-crown/utos-extension/releases"><img src="./assets/badges/download-beta-61u7os.svg" alt="Download the beta"/></a></p>
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/logos/smartduck.png" width="56" height="56" align="left" alt="SmartDuck logo"/></a>
 <h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
@@ -123,6 +112,17 @@
 <p><img src="./assets/badges/python-264567.svg" alt="Python"/> <img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
 <p><a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
 </td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/utos-extension"><img src="./assets/logos/utos.svg" width="56" height="56" align="left" alt="Utos logo"/></a>
+<h3><a href="https://github.com/Levi-crown/utos-extension">Utos</a></h3>
+<br clear="left"/>
+<p>Browser side panel that lets your AI see, click and type in the page you have open. Works with your ChatGPT, Gemini or Claude account, an API key, or a local model. (beta)</p>
+<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/chromium-61u7os.svg" alt="Chromium"/> <img src="./assets/badges/mcp-61u7os.svg" alt="Model Context Protocol"/></p>
+<p><a href="https://github.com/Levi-crown/utos-extension/releases"><img src="./assets/badges/download-beta-61u7os.svg" alt="Download the beta"/></a></p>
+</td>
+<td width="50%"></td>
 </tr>
 </table>
 
