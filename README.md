@@ -1,6 +1,6 @@
 <img src="./assets/neofetch-91a30e7e.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Linux, Windows. Security Burp Suite, Metasploit, Nmap, Wireshark. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-8c8b4f38.svg" width="100%" alt="GitHub stats. 3,211 contributions in the last year. 12 public repos, 14 private repos, 49 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 1 day, 85 active days. Recently pushed: ako-ang-bagyo, Coren, Hostora, Spotibai, CHREVIQ." />
+<img src="./assets/stats-84189b78.svg" width="100%" alt="GitHub stats. 3,212 contributions in the last year. 12 public repos, 14 private repos, 49 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 1 day, 89 active days. Recently pushed: ako-ang-bagyo, Coren, Hostora, Spotibai, CHREVIQ." />
 
 <h2>Projects</h2>
 
