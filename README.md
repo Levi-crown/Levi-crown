@@ -6,6 +6,17 @@
 
 <table>
 <tr>
+<td colspan="2" valign="top">
+<a href="https://github.com/Levi-crown/utos-extension"><img src="./assets/logos/utos.svg" width="56" height="56" align="left" alt="Utos logo"/></a>
+<h3><a href="https://github.com/Levi-crown/utos-extension">Utos</a></h3>
+<br clear="left"/>
+<p>Browser side panel that lets your AI see, click and type in the page you have open. Use your ChatGPT, Gemini or Claude account, an API key, or a model on your own computer. For Chrome, Edge and other Chromium browsers. Beta.</p>
+<p><a href="https://github.com/Levi-crown/utos-extension"><img src="https://raw.githubusercontent.com/Levi-crown/utos-extension/main/assets/tour/hero.webp" width="100%" alt="Utos opens Wikipedia, searches for Mayon and answers how tall it is"/></a></p>
+<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/> <img src="./assets/badges/nodejs-e6af15.svg" alt="Node.js"/> <img src="./assets/badges/chromium-61u7os.svg" alt="Chromium"/> <img src="./assets/badges/mcp-61u7os.svg" alt="Model Context Protocol"/></p>
+<p><a href="https://github.com/Levi-crown/utos-extension/releases"><img src="./assets/badges/download-beta-61u7os.svg" alt="Download the beta"/></a></p>
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/Levi-crown/smartduck-source-code"><img src="./assets/logos/smartduck.png" width="56" height="56" align="left" alt="SmartDuck logo"/></a>
 <h3><a href="https://github.com/Levi-crown/smartduck-source-code">SmartDuck</a></h3>
@@ -120,5 +131,5 @@
 <p>Available for freelance work: Android apps, IoT projects, and websites.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>&nbsp;&nbsp;<a href="https://web.facebook.com/chris.benedict.00" title="Facebook"><img src="./assets/badges/contact-facebook.svg" width="52" height="52" alt="Facebook"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/email" title="Email"><img src="./assets/badges/contact-email.svg" width="52" height="52" alt="Email"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/chris-benedict-corona-resume.pdf" title="Resume"><img src="./assets/badges/contact-resume.svg" width="52" height="52" alt="Resume"/></a>
+  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>&nbsp;&nbsp;<a href="https://web.facebook.com/chris.benedict.00" title="Facebook"><img src="./assets/badges/contact-facebook.svg" width="52" height="52" alt="Facebook"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/email" title="Gmail"><img src="./assets/badges/contact-gmail.svg" width="52" height="52" alt="Gmail"/></a>
 </p>
