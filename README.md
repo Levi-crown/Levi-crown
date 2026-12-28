@@ -120,5 +120,5 @@
 <p>Available for freelance work: Android apps, IoT projects, and websites.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>
+  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>
 </p>
