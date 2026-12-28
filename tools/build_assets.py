@@ -18,9 +18,9 @@ OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 
 # the portfolio's dark theme (src/index.css in levi-portfolio): storm slate, lamplight yellow, mist blue
-BG, BAR, LINE = "#282827", "#31312f", "#4a4946"
-TXT, DIM, HI = "#d6d3cc", "#b3b0a9", "#e6e4df"
-YEL, BLU = "#e0b56c", "#c9c6bf"
+BG, BAR, LINE = "#1f2227", "#2a2e35", "#474d57"
+TXT, DIM, HI = "#d0d4da", "#a9b0ba", "#e3e5e8"
+YEL, BLU = "#ff8073", "#6fc3d6"
 W = 840
 FONT = "'JetBrains Mono','Fira Code','Cascadia Mono',Consolas,'DejaVu Sans Mono',Menlo,monospace"
 
@@ -129,13 +129,13 @@ def mascot():
             + radial("mFace", [(0, "#ffffff"), (.65, "#e3e8ee"), (1, "#a9b2bc")], cx=".42", cy=".35")
             + radial("mEye", [(0, "#ffffff"), (.7, "#eef1f4"), (1, "#a7b0ba")], cx=".4", cy=".35")
             + radial("mGold", [(0, "#ffd889"), (.55, "#f2a51f"), (1, "#a86200")], cx=".4", cy=".3")
-            + radial("mGlow", [(0, "#77746d"), (.55, "#4a4946"), (1, BG)], cx=".5", cy=".5", r=".5")
-            + radial("mShirt", [(0, "#fbe3b4"), (.55, "#dca652"), (1, "#7a5218")], cx=".35", cy=".2", r=".9")
+            + radial("mGlow", [(0, "#6b7480"), (.55, "#474d57"), (1, BG)], cx=".5", cy=".5", r=".5")
+            + radial("mShirt", [(0, "#ffd0c9"), (.55, "#f0776a"), (1, "#7d2a22")], cx=".35", cy=".2", r=".9")
             + linear("mApple", [(0, "#ffffff"), (.5, "#d3d9e0"), (1, "#8d97a2")])
             + linear("mDroid", [(0, "#7cf5b4"), (.5, "#3ddc84"), (1, "#169a52")])
             + '<linearGradient id="mWin" gradientUnits="userSpaceOnUse" x1="107" y1="146" x2="143" y2="182"><stop offset="0" stop-color="#4cc2ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient>'
-            + '<radialGradient id="mShade" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#2e1d06" stop-opacity="0"/><stop offset="1" stop-color="#2e1d06" stop-opacity=".55"/></radialGradient>'
-            + linear("mKali", [(0, "#dedbd4"), (1, "#8c8982")])
+            + '<radialGradient id="mShade" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#2b0d09" stop-opacity="0"/><stop offset="1" stop-color="#2b0d09" stop-opacity=".55"/></radialGradient>'
+            + linear("mKali", [(0, "#e3e5e8"), (1, "#8a929d")])
             + '<filter id="mDrop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".55"/></filter>'
             + '<filter id="mBlur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>'
             + f'<path id="mA" transform="translate(12 126) scale(2.2)" d="{LOGOS["apple"]}"/>'
@@ -169,7 +169,7 @@ def mascot():
                       f'<path d="{d}" stroke="#fff" stroke-opacity=".1" stroke-width="4" transform="translate(0 -3)"/>'
                       # short sleeve: the first stretch of the same path in shirt colour, with a dark hem
                       f'<path d="{d}" pathLength="1" stroke-dasharray=".3 1" stroke="{shirt}" stroke-width="20" stroke-linecap="butt"/>'
-                      f'<path d="{d}" pathLength="1" stroke-dasharray="0 .29 .012 1" stroke="#4a300c" stroke-width="20" stroke-linecap="butt"/>'
+                      f'<path d="{d}" pathLength="1" stroke-dasharray="0 .29 .012 1" stroke="#4f1812" stroke-width="20" stroke-linecap="butt"/>'
                       for d in arm_ps) + "</g>")
     tux = (f'<ellipse cx="125" cy="228" rx="74" ry="8" fill="#000" opacity=".5" filter="url(#mBlur)"/>'
            f'<g filter="url(#mDrop)">'
@@ -178,11 +178,11 @@ def mascot():
            # crew-neck collar whose lower arc shows below the chin, over a soft shadow the head casts on the tee
            f'<clipPath id="mTorso"><ellipse cx="125" cy="152" rx="53" ry="68"/></clipPath><g clip-path="url(#mTorso)">'
            f'<path d="M60 80H190V194Q125 212 60 194z" fill="{shirt}"/>'
-           f'<path d="M90 120Q81 128 77 140M160 120Q169 128 173 140" fill="none" stroke="#4a300c" stroke-opacity=".4" stroke-width="1.5"/>'
-           f'<ellipse cx="125" cy="131" rx="36" ry="9" fill="#2e1d06" opacity=".3" filter="url(#mBlur)"/>'
-           f'<ellipse cx="125" cy="94" rx="41" ry="38" fill="none" stroke="#d29c48" stroke-width="7"/>'
-           f'<ellipse cx="125" cy="94" rx="44.5" ry="41.5" fill="none" stroke="#7a5218" stroke-opacity=".45" stroke-width="1"/>'
-           f'<path d="M66 193Q125 210 184 193" fill="none" stroke="#4a300c" stroke-width="2.5"/>'
+           f'<path d="M90 120Q81 128 77 140M160 120Q169 128 173 140" fill="none" stroke="#4f1812" stroke-opacity=".4" stroke-width="1.5"/>'
+           f'<ellipse cx="125" cy="131" rx="36" ry="9" fill="#2b0d09" opacity=".3" filter="url(#mBlur)"/>'
+           f'<ellipse cx="125" cy="94" rx="41" ry="38" fill="none" stroke="#e36d60" stroke-width="7"/>'
+           f'<ellipse cx="125" cy="94" rx="44.5" ry="41.5" fill="none" stroke="#7d2a22" stroke-opacity=".45" stroke-width="1"/>'
+           f'<path d="M66 193Q125 210 184 193" fill="none" stroke="#4f1812" stroke-width="2.5"/>'
            f'<path d="M80 130c-4 20-4 44 2 62M170 130c4 20 4 44-2 62" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/></g>'
            # the print takes the tee's light: slightly translucent, then the same edge shading laid over tee and print
            + '<g opacity=".9">' + "".join(f'<rect x="{107 + dx}" y="{146 + dy}" width="17" height="17" rx="1" fill="url(#mWin)"/>' for dx in (0, 19) for dy in (0, 19)) + "</g>"
@@ -200,12 +200,12 @@ def mascot():
            # nothing sticks out past its sides
            f'<clipPath id="mHat"><ellipse cx="125" cy="92" rx="38.5" ry="36.5"/><ellipse cx="125" cy="72" rx="31" ry="33"/></clipPath>'
            f'<g clip-path="url(#mHat)"><path d="M80 86V30H170V86Z" fill="{shirt}"/>'
-           f'<path d="M106 44Q104 60 104 72M125 40V72M144 44Q146 60 146 72" fill="none" stroke="#4a300c" stroke-opacity=".3" stroke-width="1.5"/>'
+           f'<path d="M106 44Q104 60 104 72M125 40V72M144 44Q146 60 146 72" fill="none" stroke="#4f1812" stroke-opacity=".3" stroke-width="1.5"/>'
            f'<clipPath id="mCuff"><path d="M83 69Q125 58 167 69L168 86Q125 75 82 86Z"/></clipPath>'
-           f'<g clip-path="url(#mCuff)"><rect x="80" y="55" width="90" height="35" fill="#c48c38"/>'
-           + "".join(f'<path d="M{x} 55V90" stroke="#4a300c" stroke-opacity=".35" stroke-width="1.2"/>' for x in range(86, 168, 5))
+           f'<g clip-path="url(#mCuff)"><rect x="80" y="55" width="90" height="35" fill="#cf5c50"/>'
+           + "".join(f'<path d="M{x} 55V90" stroke="#4f1812" stroke-opacity=".35" stroke-width="1.2"/>' for x in range(86, 168, 5))
            + f'<rect x="80" y="55" width="90" height="35" fill="url(#mShirt)" opacity=".35"/></g>'
-           f'<path d="M83 69Q125 58 167 69" fill="none" stroke="#4a300c" stroke-opacity=".5" stroke-width="1"/></g>'
+           f'<path d="M83 69Q125 58 167 69" fill="none" stroke="#4f1812" stroke-opacity=".5" stroke-width="1"/></g>'
            f'<path transform="translate(118.2 66.8) scale(.57)" d="{LOGOS["github"]}" fill="{BG}"/>'
            f'</g>')
     logos = extrude("mA", "mApple", "#6b7480") + extrude("mD", "mDroid", "#0f7a3f")
@@ -239,7 +239,7 @@ def neofetch():
         st = appear(1.0 + i * 0.05, 0.01)
         b.append(text(ix, y, [(k + ":", "bl b")], cls="a", style=st))
         b.append(text(vx, y, v, cls="a", style=st))
-    ansi = ["#4a4946", "#6e6c66", "#8c8982", "#b3b0a9", BLU, HI, "#a8854c", YEL]
+    ansi = ["#474d57", "#66707c", "#8a929d", "#a9b0ba", BLU, HI, "#e6b566", YEL]
     for i, c in enumerate(ansi):
         b.append(f'<rect class="a" x="{ix + i * 30}" y="{y0 + len(rows) * lh - 6}" width="30" height="16" fill="{c}" style="{appear(1.0 + len(rows) * 0.05, 0.01)}"/>')
     return svg(h, b, "neofetch: " + ". ".join(f"{k} {v}" for k, v in rows) + ".")
@@ -249,7 +249,7 @@ def neofetch():
 USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
 # the portfolio's heatmap: 30, 55, 78 and 100% lamplight over the card
-LEVELS = {"NONE": "#3a3a38", "FIRST_QUARTILE": "#63615c", "SECOND_QUARTILE": "#8c8982", "THIRD_QUARTILE": "#b5b2ab", "FOURTH_QUARTILE": HI}
+LEVELS = {"NONE": "#32373f", "FIRST_QUARTILE": "#6a4145", "SECOND_QUARTILE": "#9c5550", "THIRD_QUARTILE": "#cd6a61", "FOURTH_QUARTILE": YEL}
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -356,7 +356,7 @@ def stats():
                  f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{hh}" rx="12" fill="{BAR}" stroke="{LINE}"/>'
                  f'{"".join(body)}</g>')
 
-    def icon(name, x, y, size, color=HI):
+    def icon(name, x, y, size, color=YEL):
         return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{color}"/>'
 
     # ---- number tiles
