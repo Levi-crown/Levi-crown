@@ -104,7 +104,14 @@
 <p><img src="./assets/badges/raspberry-pi-165572.svg" alt="Raspberry Pi"/> <img src="./assets/badges/bun-6f8432.svg" alt="Bun"/> <img src="./assets/badges/svelte-87f20c.svg" alt="Svelte"/> <img src="./assets/badges/typescript-230598.svg" alt="TypeScript"/> <img src="./assets/badges/tailwindcss-129786.svg" alt="Tailwind CSS"/> <img src="./assets/badges/sqlite-412641.svg" alt="SQLite"/> <img src="./assets/badges/linux-2fb1f8.svg" alt="Linux"/></p>
 <p><a href="https://github.com/Levi-crown/Hostora"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/logos/ako-ang-bagyo.svg" width="56" height="56" align="left" alt="Ako Ang Bagyo logo"/></a>
+<h3><a href="https://github.com/Levi-crown/ako-ang-bagyo">Ako Ang Bagyo</a></h3>
+<br clear="left"/>
+<p>The stickman music video that plays on my portfolio, drawn live in the browser with JavaScript and Canvas. Made for the song "Ako Ang Bagyo" by SHEAN.</p>
+<p><img src="./assets/badges/javascript-429005.svg" alt="JavaScript"/></p>
+<p><a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/badges/source-946645.svg" alt="Source"/></a></p>
+</td>
 </tr>
 </table>
 
