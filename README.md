@@ -105,7 +105,7 @@
 <p><a href="https://github.com/Levi-crown/Hostora"><img src="./assets/badges/ongoing-tour-6354bd.svg" alt="View tour (ongoing project)"/></a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="./assets/logos/ako-ang-bagyo-v2.svg" width="56" height="56" align="left" alt="Ako Ang Bagyo logo"/></a>
+<a href="https://github.com/Levi-crown/ako-ang-bagyo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/35/ca/5835cacb-befb-95f1-996c-589dd0c7f600/708208081837_cover.jpg/200x200bb.jpg" width="56" height="56" align="left" alt="Ako Ang Bagyo single cover by SHEAN"/></a>
 <h3><a href="https://github.com/Levi-crown/ako-ang-bagyo">Ako Ang Bagyo</a></h3>
 <br clear="left"/>
 <p>The stickman music video that plays on my portfolio, made with Python, JavaScript, and Canvas for the song "Ako Ang Bagyo" by SHEAN.</p>
