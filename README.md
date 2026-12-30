@@ -2,6 +2,10 @@
 
 <img src="./assets/stats-b1014648.svg" width="100%" alt="GitHub stats. 3,279 contributions in the last year. 13 public repos, 15 private repos, 49 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 2 days, 90 active days. Recently pushed: utos-extension, ako-ang-bagyo, Coren, Hostora, Spotibai." />
 
+<h1>Chris Benedict M. Corona (Levi Crown)</h1>
+
+<p>Full-stack developer in the Philippines. I build Android apps, IoT systems, and websites. Portfolio: <a href="https://chrisbenedict.vercel.app">chrisbenedict.vercel.app</a></p>
+
 <h2>Projects</h2>
 
 <table>
@@ -131,5 +135,5 @@
 <p>Available for freelance work: Android apps, IoT projects, and websites.</p>
 
 <p>
-  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>&nbsp;&nbsp;<a href="https://web.facebook.com/chris.benedict.00" title="Facebook"><img src="./assets/badges/contact-facebook-v2.svg" width="52" height="52" alt="Facebook"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/email" title="Gmail"><img src="./assets/badges/contact-gmail.svg" width="52" height="52" alt="Gmail"/></a>
+  <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>&nbsp;&nbsp;<a href="https://web.facebook.com/chris.benedict.00" title="Facebook"><img src="./assets/badges/contact-facebook-v2.svg" width="52" height="52" alt="Facebook"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/email" title="Gmail"><img src="./assets/badges/contact-gmail-v2.svg" width="52" height="52" alt="Gmail"/></a>
 </p>
