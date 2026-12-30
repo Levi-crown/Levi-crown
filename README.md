@@ -128,7 +128,7 @@
 
 <h2>Hire me</h2>
 
-<p><b>Chris Benedict M. Corona (Levi Crown)</b>, full-stack developer in the Philippines. Available for freelance work: Android apps, IoT projects, and websites. Portfolio: <a href="https://chrisbenedict.vercel.app">chrisbenedict.vercel.app</a></p>
+<p><b>Chris Benedict</b>, full-stack developer in the Philippines. Available for freelance work: apps, IoT projects, and websites. Portfolio: <a href="https://chrisbenedict.vercel.app">chrisbenedict.vercel.app</a></p>
 
 <p>
   <a href="https://chrisbenedict.vercel.app" title="Portfolio"><img src="./assets/badges/contact-portfolio-v4.svg" width="52" height="52" alt="Portfolio"/></a>&nbsp;&nbsp;<a href="https://t.me/levicrown" title="Telegram"><img src="./assets/badges/contact-telegram-v3.svg" width="52" height="52" alt="Telegram"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/whatsapp" title="WhatsApp"><img src="./assets/badges/contact-whatsapp.svg" width="52" height="52" alt="WhatsApp"/></a>&nbsp;&nbsp;<a href="https://web.facebook.com/chris.benedict.00" title="Facebook"><img src="./assets/badges/contact-facebook-v2.svg" width="52" height="52" alt="Facebook"/></a>&nbsp;&nbsp;<a href="https://chrisbenedict.vercel.app/email" title="Gmail"><img src="./assets/badges/contact-gmail-v2.svg" width="52" height="52" alt="Gmail"/></a>
