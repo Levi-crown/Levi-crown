@@ -250,6 +250,8 @@ USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
 # the portfolio's heatmap: 30, 55, 78 and 100% lamplight over the card
 LEVELS = {"NONE": "#32373f", "FIRST_QUARTILE": "#6a4145", "SECOND_QUARTILE": "#9c5550", "THIRD_QUARTILE": "#cd6a61", "FOURTH_QUARTILE": YEL}
+# language palette tuned to the storm-slate theme and neofetch ANSI strip (coral, cyan, amber, sage, lavender)
+LANG_COLORS = [YEL, BLU, "#e6b566", "#83c59e", "#b39ad9"]
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -304,12 +306,37 @@ def pac_route(weeks):
     return route
 
 
+def top_languages(repos, limit=5):
+    """Per-repo normalized language shares across non-fork repos, top `limit` rounded to sum to 100%."""
+    weights, repo_count = {}, 0
+    for r in repos:
+        lang = r.get("languages") or {}
+        size = lang.get("totalSize") or 0
+        if not size:
+            continue
+        repo_count += 1
+        for edge in lang.get("edges") or []:
+            name = edge["node"]["name"]
+            weights[name] = weights.get(name, 0.0) + edge["size"] / size
+    if not weights:
+        return [], 0
+    top = sorted(weights.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+    total = sum(v for _, v in top)
+    exact = [(name, val / total * 100.0) for name, val in top]
+    floors = [int(p) for _, p in exact]
+    rem = 100 - sum(floors)
+    for idx in sorted(range(len(exact)), key=lambda i: exact[i][1] - floors[i], reverse=True)[:rem]:
+        floors[idx] += 1
+    return [(name, val / total, pct) for (name, val), pct in zip(top, floors)], repo_count
+
+
 def stats():
     """The portfolio's GitHub stats section, drawn inside the terminal window."""
     user = graphql(f'{{user(login:"{USER}"){{followers{{totalCount}} '
                    'contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}} '
                    'repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:PUSHED_AT,direction:DESC})'
-                   '{totalCount nodes{name isFork stargazerCount pushedAt}}}}')
+                   '{totalCount nodes{name isFork stargazerCount pushedAt '
+                   'languages(first:10,orderBy:{field:SIZE,direction:DESC}){totalSize edges{size node{name}}}}}}}')
     if user is None:
         return None
     cal = user["contributionsCollection"]["contributionCalendar"]
@@ -317,6 +344,7 @@ def stats():
     own = [r for r in repos["nodes"] if not r["isFork"]]
     stars = sum(r["stargazerCount"] for r in own)
     recent = [r for r in own if r["name"] != USER][:5]  # the profile README repo is not a project
+    langs, lang_repos = top_languages(own)
     private = private_repos()
     # the first week can start mid-week; key days by weekday, Sunday first
     weeks = [{(dt.date.fromisoformat(d["date"]).weekday() + 1) % 7: d for d in w["contributionDays"]} for w in cal["weeks"]]
@@ -346,7 +374,8 @@ def stats():
     cy, ch = ty + th + 12, 218  # cards
     rw = 184  # "recently pushed" card
     lw = W - 48 - 12 - rw
-    h = cy + ch + 24
+    ly, lh = cy + ch + 12, 84 if langs else 0  # languages card
+    h = (ly + lh if langs else cy + ch) + 24
     b = frame(h)
     b += prompt(24, TOP, 0.1, [("gh", "y"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
 
@@ -447,11 +476,48 @@ def stats():
                  icon("star", sx - 15, y - 3, 11), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
     card(rx, cy, rw, ch, 1.5, body)
 
+    # ---- top languages (wrapped-style breakdown bar)
+    if langs:
+        bar_x, bar_y, bar_w, bar_h = 40, ly + 36, W - 80, 10
+        top_name = langs[0][0]
+        body = [
+            text(bar_x, ly + 24, [("languages", "d")], fs=12),
+            text(round(bar_x + bar_w - len(top_name) * cw(12), 1), ly + 24, [(top_name, "y b")], fs=12),
+            f'<style>@keyframes lbar{{to{{transform:translateX({bar_w}px)}}}}</style>',
+            f'<clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/></clipPath>',
+        ]
+        gap = 2.5
+        avail = bar_w - gap * (len(langs) - 1)
+        segs, cur_x = [], float(bar_x)
+        for i, (name, frac, pct) in enumerate(langs):
+            color = LANG_COLORS[i % len(LANG_COLORS)]
+            seg_w = (bar_x + bar_w - cur_x) if i == len(langs) - 1 else max(4.0, avail * frac)
+            segs.append(f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{color}"/>')
+            cur_x += seg_w + gap
+        segs.append(f'<rect class="cv" x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{BAR}" '
+                    f'style="animation:lbar 0.7s ease-out 1.75s forwards"/>')
+        body.append(f'<g clip-path="url(#langbar)">{"".join(segs)}</g>')
+
+        # legend row below the bar
+        lx, ly_txt = float(bar_x), ly + 67
+        for i, (name, _frac, pct) in enumerate(langs):
+            color = LANG_COLORS[i % len(LANG_COLORS)]
+            pct_str = f" {pct}%"
+            body.append(f'<rect x="{lx:.1f}" y="{ly_txt - 8}" width="8" height="8" rx="2" fill="{color}"/>')
+            body.append(text(round(lx + 13, 1), ly_txt, [(name, "t"), (pct_str, "d")], fs=11))
+            lx += 13 + (len(name) + len(pct_str)) * cw(11) + 22
+        note = f"across {plural(lang_repos, 'repo')}"
+        note_x = bar_x + bar_w - len(note) * cw(10)
+        if note_x > lx:
+            body.append(text(round(note_x, 1), ly_txt, [(note, "d")], fs=10))
+        card(24, ly, W - 48, lh, 1.65, body)
+
     hidden = "" if private is None else f"{plural(private, 'private repo')}, "
+    lang_label = (" Top languages: " + ", ".join(f"{name} {pct}%" for name, _, pct in langs) + ".") if langs else ""
     return svg(h, b, f"GitHub stats. {plural(total, 'contribution')} in the last year. {plural(repos['totalCount'], 'public repo')}, {hidden}"
                      f"{plural(stars, 'star')}, {plural(followers, 'follower')}. Best day {best['contributionCount']:,} on {day(best['date'])}, "
                      f"longest streak {plural(longest, 'day')}, current streak {plural(current, 'day')}, {active} active days. "
-                     "Recently pushed: " + ", ".join(r["name"] for r in recent) + ".")
+                     "Recently pushed: " + ", ".join(r["name"] for r in recent) + "." + lang_label)
 
 
 README = Path(__file__).parent.parent / "README.md"

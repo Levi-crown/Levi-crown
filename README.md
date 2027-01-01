@@ -1,6 +1,6 @@
 <img src="./assets/neofetch-4083a5f6.svg" width="100%" alt="neofetch: Role AI-assisted full-stack developer. OS Linux, Windows. Security Burp Suite, Metasploit, Nmap, Wireshark. AI Claude Code, Gemini, Codex, Cursor. Certs Cisco Ethical Hacker, Endpoint Security. Level always learning." />
 
-<img src="./assets/stats-69039ce1.svg" width="100%" alt="GitHub stats. 3,335 contributions in the last year. 17 public repos, 16 private repos, 63 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 3 days, 91 active days. Recently pushed: rust-everything, hack-anything, CHREVIQ, awesome-skills-mcp, local-llm-guide." />
+<img src="./assets/stats-c26d0b7e.svg" width="100%" alt="GitHub stats. 3,335 contributions in the last year. 17 public repos, 16 private repos, 63 stars, 13 followers. Best day 837 on Nov 10, 2026, longest streak 29 days, current streak 0 days, 87 active days. Recently pushed: rust-everything, hack-anything, CHREVIQ, awesome-skills-mcp, local-llm-guide. Top languages: Python 30%, HTML 25%, JavaScript 25%, CSS 12%, TypeScript 8%." />
 
 <h2>Projects</h2>
 
