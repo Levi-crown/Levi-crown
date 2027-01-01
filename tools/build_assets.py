@@ -250,8 +250,12 @@ USER = "Levi-crown"
 PORTFOLIO = "https://chrisbenedict.vercel.app"
 # the portfolio's heatmap: 30, 55, 78 and 100% lamplight over the card
 LEVELS = {"NONE": "#32373f", "FIRST_QUARTILE": "#6a4145", "SECOND_QUARTILE": "#9c5550", "THIRD_QUARTILE": "#cd6a61", "FOURTH_QUARTILE": YEL}
-# language palette tuned to the storm-slate theme and neofetch ANSI strip (coral, cyan, amber, sage, lavender)
-LANG_COLORS = [YEL, BLU, "#e6b566", "#83c59e", "#b39ad9"]
+# language palette tuned to the storm-slate theme and neofetch ANSI strip (10 distinct muted tones)
+LANG_COLORS = [
+    YEL, BLU, "#e6b566", "#83c59e", "#b39ad9",
+    "#e588a8", "#6db5a8", "#df9b6c", "#88a8dc", "#b6c478",
+]
+LANG_CACHE = Path(__file__).parent / "languages_cache.json"
 # Phosphor "fill" icons (MIT), the same ones the portfolio uses, on a 256 x 256 grid
 ICONS = {
     "commit": "M256,128a8,8,0,0,1-8,8H183.42a56,56,0,0,1-110.84,0H8a8,8,0,0,1,0-16H72.58a56,56,0,0,1,110.84,0H248A8,8,0,0,1,256,128Z",
@@ -306,7 +310,7 @@ def pac_route(weeks):
     return route
 
 
-def top_languages(repos, limit=5):
+def top_languages(repos, limit=10):
     """Per-repo normalized language shares across non-fork repos, top `limit` rounded to sum to 100%."""
     weights, repo_count = {}, 0
     for r in repos:
@@ -330,22 +334,46 @@ def top_languages(repos, limit=5):
     return [(name, val / total, pct) for (name, val), pct in zip(top, floors)], repo_count
 
 
+def load_or_save_languages(own_all, has_private):
+    """Use live all-repo languages when private repos are visible; fall back to aggregate cache under public-only CI tokens."""
+    if has_private:
+        langs, repo_count = top_languages(own_all, limit=10)
+        if langs:
+            payload = {"repos": repo_count, "languages": [[n, round(f, 6), p] for n, f, p in langs]}
+            LANG_CACHE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        return langs, repo_count
+    if LANG_CACHE.exists():
+        try:
+            data = json.loads(LANG_CACHE.read_text(encoding="utf-8"))
+            langs = [(n, float(f), int(p)) for n, f, p in data["languages"]]
+            return langs, int(data["repos"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return top_languages(own_all, limit=10)
+
+
 def stats():
     """The portfolio's GitHub stats section, drawn inside the terminal window."""
     user = graphql(f'{{user(login:"{USER}"){{followers{{totalCount}} '
                    'contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}} '
-                   'repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100,orderBy:{field:PUSHED_AT,direction:DESC})'
-                   '{totalCount nodes{name isFork stargazerCount pushedAt '
+                   'publicCount:repositories(ownerAffiliations:OWNER,privacy:PUBLIC){totalCount} '
+                   'privateCount:repositories(ownerAffiliations:OWNER,privacy:PRIVATE){totalCount} '
+                   'repositories(ownerAffiliations:OWNER,first:100,orderBy:{field:PUSHED_AT,direction:DESC})'
+                   '{nodes{name isPrivate isFork stargazerCount pushedAt '
                    'languages(first:10,orderBy:{field:SIZE,direction:DESC}){totalSize edges{size node{name}}}}}}}')
     if user is None:
         return None
     cal = user["contributionsCollection"]["contributionCalendar"]
-    total, followers, repos = cal["totalContributions"], user["followers"]["totalCount"], user["repositories"]
-    own = [r for r in repos["nodes"] if not r["isFork"]]
-    stars = sum(r["stargazerCount"] for r in own)
-    recent = [r for r in own if r["name"] != USER][:5]  # the profile README repo is not a project
-    langs, lang_repos = top_languages(own)
-    private = private_repos()
+    total, followers = cal["totalContributions"], user["followers"]["totalCount"]
+    all_nodes = user["repositories"]["nodes"]
+    own_all = [r for r in all_nodes if not r["isFork"]]
+    own_public = [r for r in own_all if not r["isPrivate"]]
+    public_count = user["publicCount"]["totalCount"]
+    has_private = any(r["isPrivate"] for r in all_nodes)
+    private = user["privateCount"]["totalCount"] if has_private else private_repos()
+    stars = sum(r["stargazerCount"] for r in own_public)
+    recent = [r for r in own_public if r["name"] != USER][:5]  # the profile README repo is not a project
+    langs, lang_repos = load_or_save_languages(own_all, has_private)
     # the first week can start mid-week; key days by weekday, Sunday first
     weeks = [{(dt.date.fromisoformat(d["date"]).weekday() + 1) % 7: d for d in w["contributionDays"]} for w in cal["weeks"]]
     days = [d for w in weeks for d in w.values()]
@@ -374,7 +402,8 @@ def stats():
     cy, ch = ty + th + 12, 218  # cards
     rw = 184  # "recently pushed" card
     lw = W - 48 - 12 - rw
-    ly, lh = cy + ch + 12, 84 if langs else 0  # languages card
+    lang_rows = math.ceil(len(langs) / 5) if langs else 0
+    ly, lh = cy + ch + 12, (62 + lang_rows * 22) if langs else 0  # languages card
     h = (ly + lh if langs else cy + ch) + 24
     b = frame(h)
     b += prompt(24, TOP, 0.1, [("gh", "y"), (f" stats {USER}", "t")], 0.3, 0.6, "g")
@@ -389,7 +418,7 @@ def stats():
         return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 256:.4f})" d="{ICONS[name]}" fill="{color}"/>'
 
     # ---- number tiles
-    tiles = [("commit", "contributions", total), ("book", "public repos", repos["totalCount"]), ("lock", "private repos", private),
+    tiles = [("commit", "contributions", total), ("book", "public repos", public_count), ("lock", "private repos", private),
              ("star", "stars", stars), ("users", "followers", followers)]
     tiles = [t for t in tiles if t[2] is not None]
     tw = (W - 48 - 10 * (len(tiles) - 1)) / len(tiles)
@@ -476,17 +505,19 @@ def stats():
                  icon("star", sx - 15, y - 3, 11), text(round(sx, 1), y + 6, [(num, "d")], fs=11)]
     card(rx, cy, rw, ch, 1.5, body)
 
-    # ---- top languages (wrapped-style breakdown bar)
+    # ---- top languages (wrapped-style breakdown bar across public + private repos)
     if langs:
         bar_x, bar_y, bar_w, bar_h = 40, ly + 36, W - 80, 10
         top_name = langs[0][0]
+        hdr_note = f" · {plural(lang_repos, 'repo')}"
         body = [
             text(bar_x, ly + 24, [("languages", "d")], fs=12),
+            text(round(bar_x + len("languages") * cw(12), 1), ly + 24, [(hdr_note, "d")], fs=10),
             text(round(bar_x + bar_w - len(top_name) * cw(12), 1), ly + 24, [(top_name, "y b")], fs=12),
             f'<style>@keyframes lbar{{to{{transform:translateX({bar_w}px)}}}}</style>',
             f'<clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/></clipPath>',
         ]
-        gap = 2.5
+        gap = 2.0
         avail = bar_w - gap * (len(langs) - 1)
         segs, cur_x = [], float(bar_x)
         for i, (name, frac, pct) in enumerate(langs):
@@ -498,23 +529,21 @@ def stats():
                     f'style="animation:lbar 0.7s ease-out 1.75s forwards"/>')
         body.append(f'<g clip-path="url(#langbar)">{"".join(segs)}</g>')
 
-        # legend row below the bar
-        lx, ly_txt = float(bar_x), ly + 67
+        # 5-column grid legend below the bar (1 row for <=5, 2 rows for 6..10)
+        cols = 5
+        col_w = bar_w / cols
         for i, (name, _frac, pct) in enumerate(langs):
             color = LANG_COLORS[i % len(LANG_COLORS)]
-            pct_str = f" {pct}%"
+            row, col = divmod(i, cols)
+            lx = bar_x + col * col_w
+            ly_txt = ly + 67 + row * 22
             body.append(f'<rect x="{lx:.1f}" y="{ly_txt - 8}" width="8" height="8" rx="2" fill="{color}"/>')
-            body.append(text(round(lx + 13, 1), ly_txt, [(name, "t"), (pct_str, "d")], fs=11))
-            lx += 13 + (len(name) + len(pct_str)) * cw(11) + 22
-        note = f"across {plural(lang_repos, 'repo')}"
-        note_x = bar_x + bar_w - len(note) * cw(10)
-        if note_x > lx:
-            body.append(text(round(note_x, 1), ly_txt, [(note, "d")], fs=10))
+            body.append(text(round(lx + 13, 1), ly_txt, [(name, "t"), (f" {pct}%", "d")], fs=11))
         card(24, ly, W - 48, lh, 1.65, body)
 
     hidden = "" if private is None else f"{plural(private, 'private repo')}, "
     lang_label = (" Top languages: " + ", ".join(f"{name} {pct}%" for name, _, pct in langs) + ".") if langs else ""
-    return svg(h, b, f"GitHub stats. {plural(total, 'contribution')} in the last year. {plural(repos['totalCount'], 'public repo')}, {hidden}"
+    return svg(h, b, f"GitHub stats. {plural(total, 'contribution')} in the last year. {plural(public_count, 'public repo')}, {hidden}"
                      f"{plural(stars, 'star')}, {plural(followers, 'follower')}. Best day {best['contributionCount']:,} on {day(best['date'])}, "
                      f"longest streak {plural(longest, 'day')}, current streak {plural(current, 'day')}, {active} active days. "
                      "Recently pushed: " + ", ".join(r["name"] for r in recent) + "." + lang_label)
